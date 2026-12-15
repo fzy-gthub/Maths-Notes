@@ -9,8 +9,11 @@
 *.fls
 *.fdb_latexmk
 
-# 本机 MiKTeX 缓存与编译脚本（路径写死，不适合提交）
+# 本机缓存与编译脚本
 _work/
+
+# 与仓库无关的本机记录
+acl-recovery/
 
 # 系统垃圾
 Thumbs.db
