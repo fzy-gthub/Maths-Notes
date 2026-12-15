@@ -1,0 +1,18 @@
+# LaTeX 编译副产物
+*.aux
+*.log
+*.synctex.gz
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+
+# 本机 MiKTeX 缓存与编译脚本（路径写死，不适合提交）
+_work/
+
+# 系统垃圾
+Thumbs.db
+.DS_Store
+desktop.ini

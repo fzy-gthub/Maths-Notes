@@ -1,0 +1,977 @@
+% !TeX program = xelatex
+% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.2）
+% 由手写笔记 PDF 忠实转录；数学内容与编号均沿用原稿，仅做排版规范化。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+
+\allowdisplaybreaks[4]
+
+% ---------- 记号 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Cc}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Rbar}{\overline{\mathbb{R}}}
+\newcommand{\Cauchy}{\mathfrak{C}}          % Cauchy 数列全体
+\newcommand{\UB}{\operatorname{UB}}
+\newcommand{\LB}{\operatorname{LB}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\K}{\mathbb{K}}          % 2.1 中的基域记号，K ∈ {R, C}
+
+% 与原稿对应的条目标签
+\newcommand{\entry}[1]{\par\medskip\noindent\textbf{#1}\hspace{0.5em}\ignorespaces}
+\newcommand{\proofhead}{\par\smallskip\noindent\textit{proof.}\hspace{0.5em}\ignorespaces}
+\newcommand{\sub}[1]{\par\smallskip\noindent\hspace*{1.5em}#1\enspace\ignorespaces}
+
+\setlist[itemize]{leftmargin=2.2em,topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=2.2em,topsep=2pt,itemsep=1pt,parsep=0pt}
+
+\pagestyle{plain}
+
+% ---------- 全篇水印（只用 TikZ 与 LaTeX 内核钩子，不依赖额外宏包）----------
+% 每页按网格平铺 45° 斜向淡灰水印；remember picture 需编译两遍以稳定定位。
+\AddToHook{shipout/background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \foreach \wx in {2.0,7.5,13.0,18.5}{%
+      \foreach \wy in {2.5,7.0,11.5,16.0,20.5,25.0,29.0}{%
+        \node[rotate=45, text=black!8, font=\footnotesize]
+          at ([xshift=\wx cm,yshift=\wy cm]current page.south west)
+          {omoAlexomo 整理 · 版权所有};
+      }%
+    }%
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% ---------- 版权声明（置于最前）----------
+\begin{center}
+  \begin{minipage}{0.94\linewidth}
+    \centering\small
+    本资料依据 Weronika Czerniawska 在 Westlake University 2026 秋季学期
+    Calculus Track A 的上课讲义，由 omoAlexomo 整理，版权所有.
+  \end{minipage}
+\end{center}
+\vspace{0.5em}
+
+\begin{center}
+  {\Large\bfseries 微积分 TrackA \; 笔记整理}\\[2pt]
+  {\large 第 1 章：预备知识（1.6 -- 1.13）\quad·\quad 第 2 章：2.1 数列, 2.2 根与幂}
+\end{center}
+\vspace{0.6em}
+
+% =====================================================================
+\section*{1.6.\quad 可数集, Countable Set}
+
+\entry{Thm. 1.6.1.（数学归纳法）}
+令 $A\subseteq\Z$.若 $k_0\in A$ 且
+$\forall k\in\Z\ (k\in A\Rightarrow k+1\in A)$,
+then $\{k\in\Z : k\ge k_0\}\subset A$.
+
+\entry{Thm. 1.6.2.（良序定理 Well-ordering Principle）}
+若 $A\subseteq\N$ 且 $A\ne\varnothing$, 则 $A$ 中一定存在一个 $k_0\in A$,
+s.t.\ 对于任意 $k\in A$, $k_0<k$.换句话说, $k_0=\min A$.
+
+\entry{Def. 1.6.3.}
+当两个集合之间存在 bijection 的 map, 则称这两个集合等势.
+\begin{itemize}
+  \item 若 $A\ne\varnothing$ 且 $A$ 与 $\{1,\cdots,n\}$ 等势, 则 $A$ {\color{blue} 有限}; 和 $\N$ 等势即为{\color{blue} 可数的}.
+  \item 若 $A$ 有限或者可数, 则称 $A$ {\color{blue} 至多可数}.
+  \item 若 $A$ 和 $B$ 等势, 则记为 $\#A=\#B$.
+\end{itemize}
+
+\entry{Remark 1.6.4.}
+设 $f\colon A\to B$ 是单射, 此时 $A$ 应当与 $B$ 的一个子集等势, 也即: $\#A\le\#B$.
+
+\entry{Thm. 1.6.5.（{\color{red} Cantor--Bernstein}）}
+设 $A,B$ 为集合, $f\colon A\to B$ 和 $g\colon B\to A$ 均为单射,
+则 $A$ 和 $B$ 等势.
+\proofhead
+\emph{（略）}
+
+\entry{Obs. 1.6.6.}
+\begin{itemize}
+  \item[(a)] 集合之间的等势关系是一种等价关系（自反性；传递性；对称性）.
+
+  \item[(b)] $\mathbb{N}_0 $ and $\Z$ are countable.
+        
+	\hspace*{1.5em}$T\colon \mathbb{N}_0 \to\N$,\quad $T(n)=n+1$ \hfill\mbox{}
+
+        \hspace*{1.5em}$U\colon\Z\to\N$.\; $\Z:\ 0,\,1,\,-1,\,+2,\,-2,\,\cdots:=(a_n)_{n=1}^{\infty}$
+
+\vspace{1em}
+        \hspace*{3em}$U(a_n)=\dfrac{n}{2}$ ($n$ is even), \quad
+        $U(a_n)=-\dfrac{n-1}{2}$ ($n$ is odd).
+\vspace{1em}
+  \item[(c)] 任何一个无限集 $C\subseteq\N$ 都可以排成一个严格递增的数列
+        $a\colon\N\to C$ \ i.e.\ $a(n)<a(n+1)$, $n\in\N$.
+
+        \hspace*{1.5em}事实上, 使用 minimum principle, 我们定义
+        \[
+          a(1):=\min C,\qquad
+          a(n):=\min\bigl(C\setminus\{a(1),\cdots,a(n-1)\}\bigr),\quad n\ge 2.
+        \]
+        \hspace*{1.5em}现在只需说明 $a$ 是满射.假设 $c_0\in C\setminus a(\N)$, 则
+        \[
+          n\le a(n)\le c_0 \quad\text{for every } n\in\N,
+        \]
+        \hspace*{1.5em}which gives a contradiction.
+\end{itemize}
+
+\entry{Thm. 1.6.7.} $\Q$ is countable.
+\proofhead 按分子分母之和排列.
+
+\par\medskip
+{\color{orange} 可数集的有限或可数个可数集的并集仍然可数.}
+
+% =====================================================================
+\section*{1.7.\quad Groups（群）, Fields（域）, Ordered Fields（有序域）}
+
+\entry{Def. 1.7.1.（{\color{red} 阿贝尔（交换）群 Abelian Group}）}
+$(G,\cdot)$, $G$ 非空；$\cdot:G\times G\to G$ 满足
+\begin{enumerate}[label=\arabic*.]
+  \item $\forall a,b,c\in G,\ (a\cdot b)\cdot c=a\cdot(b\cdot c)$
+  \item $\exists e\in G,\ \forall a\in G,\ a\cdot e=e\cdot a=a$
+  \item $\forall a\in G,\ \exists a'\in G,\ a\cdot a'=a'\cdot a=e$
+  \item $\forall a,b\in G,\ a\cdot b=b\cdot a$
+\end{enumerate}
+
+\entry{Def. 1.7.2.}
+域 $(\F,+,\cdot)$ 满足
+\begin{enumerate}[label=\arabic*.]
+  \item $(\F,+)$ 是 Abelian Group
+  \item $(\F^{*},\cdot)$ 是 Abelian Group.\quad $(\F^{*}=\F\setminus\{0\})$
+  \item $\forall a,b,c\in\F,\ a\cdot(b+c)=a\cdot b+a\cdot c$
+\end{enumerate}
+
+一个有序域 $(\F,+,\cdot)$ equipped with a relation $<$, 满足
+\begin{itemize}
+  \item[(P1)] $\forall a,b\in\F$, $a<b$, $a=b$, $a>b$ 肯定有一个成立.
+  \item[(P2)] $\forall a,b,c\in\F$, $(a<b)\wedge(b<c)\Rightarrow a<c$.
+  \item[(P3)] $\forall a,b,c\in\F$, $b<c\Rightarrow(a+b)<(a+c)$.
+  \item[(P4)] $\forall a,b,c\in\F$, $(0<a\wedge b<c)\Rightarrow a\cdot b<a\cdot c$
+\end{itemize}
+
+一个有序域\ \ 满足 Dedekind 完备性假设: 如果 $\F$ 不能被写成 $\F=A\cup B$ 且
+\begin{itemize}
+  \item[(C1)] $A,B\ne\varnothing$.
+  \item[(C2)] $\forall a\in A,\ b\in B:\ a<b$.
+  \item[(C3)] $\forall a\in A,\ \exists a'\in A:\ a<a'$.
+  \item[(C4)] $\forall b\in B,\ \exists b'\in B:\ b'<b$.
+\end{itemize}
+
+\entry{Obs. 1.7.3.}
+$(\Q,+,\cdot,<)$ 是一个有序域但不满足 Dedekind Completeness Axiom.
+
+{\color{gray} 不满足 Dedekind Completeness Axiom 意味着 $\Q$ 可以被写成 $A\cup B$ 的形式.}
+\proofhead
+\[
+  \Q=\bigl\{x\in\Q:(x\le 0)\vee(x>0\wedge x^{2}<2)\bigr\}\ \cup\ \bigl\{x\in\Q: x^{2}>2\bigr\}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[-{Straight Barb[length=2mm]}] (0,0) -- (11,0);
+  \draw (5.5,0) circle (0) ;
+  \draw (5.5,0) circle (1.4pt);
+  \node[above=2pt] at (2.6,0) {$A$};
+  \node[above=2pt] at (8.4,0) {$B$};
+  \node[below=3pt] at (5.5,0) {$\sqrt{2}$};
+  \node[right=2pt] at (10.85,0) {$\Q$};
+\end{tikzpicture}
+\end{center}
+\noindent
+$\sqrt{2}\notin\Q$,
+
+\smallskip
+\noindent
+$A,B\ne\varnothing$; \ $\forall A\ni a<b\in B$; \ $A,B$ 在 $\sqrt{2}$ 附近有无穷多元素.
+
+% =====================================================================
+\section*{1.8.\quad Cantor Construction of Real Numbers}
+
+假设我们已经了解有序域 $(\Q,+,\cdot,<)$ 以及标准绝对值 $|\cdot|:\Q\to\Q^{+}$.
+
+\entry{Def. 1.8.1.}
+一个数列 $a=(a_n)_{n=1}^{\infty}\subseteq\Q$ 是{\color{red} Cauchy Sequence}, 如果
+\[
+  \forall\varepsilon\in\Q_{>0},\ \exists N\in\N \text{ s.t. } \forall m,n\ge N:\ |a_n-a_m|\le\varepsilon.
+\]
+对于数列 $a=(a_n)_{n=1}^{\infty}$, $b=(b_n)_{n=1}^{\infty}\subseteq\Q$, 我们定义
+\[
+  {\color{red} a\sim b}:\iff \forall\varepsilon\in\Q_{>0},\ \exists N\in\N \text{ s.t. } \forall n\ge N:\ |a_n-b_n|\le\varepsilon.
+\]
+定义
+\[
+  \Cauchy:=\bigl\{a=(a_n)_{n=1}^{\infty}\subseteq\Q : a \text{ is a Cauchy Sequence}\bigr\}.
+\]
+那么 $\sim$ 是一个等价关系.
+
+实数集的定义：\quad $\boxed{\R:=\Cauchy/\sim}$\quad 集合 $\Cauchy$ 在等价关系 $\sim$ 下的商集
+
+\hspace*{3em}$\longrightarrow$ 商集中等价的元素视为同一个元素, 也即每一个等价类都对应了一个实数.
+
+\entry{Remark 1.8.2.}
+注意到你总是可以将一个实数视为柯西数列.
+\[
+  \forall a\in\R,\qquad a=\sum_{i=k_0}^{\infty} a_i 10^{-i}
+\]
+For example,\quad $425.32=4\cdot 10^{2}+2\cdot 10^{1}+5\cdot 10^{0}+3\cdot 10^{-1}+2\cdot 10^{-2}$.
+
+考虑
+\[
+  S_N=\sum_{i=k_0}^{N} a_i 10^{-i}.
+\]
+事实上 $(S_N)_{N=1}^{\infty}\in\Cauchy$.
+
+{\color{orange} 由于实数的表示不是唯一的, 故等价类必要的.}
+
+注意到任何一个有理数都可以对应一个序列
+$(S_n)_{n\in\N}$, 在足够大的 $N$ 之后 $S_n$ 为常数, \ i.e.
+\[
+  \exists N_0 \text{ such that } \forall N,M\ge N_0,\quad S_N=S_M.
+\]
+
+\entry{Construction 1.8.3. 实数集的构造与结构建立}
+Building the Structure of the Set of Real Numbers.
+
+假设 $a=(a_n)_{n=1}^{\infty}$, $b=(b_n)_{n=1}^{\infty}$, $c=(c_n)_{n=1}^{\infty}$,
+$d=(d_n)_{n=1}^{\infty}\in\Cauchy$.为了说明我们的构造是正确的, 我们需要验证以下事情:
+
+\begin{itemize}[leftmargin=1.2em,label={}]
+  \item \textbf{加法可定义：}
+        (a) $a+b:=(a_n+b_n)_{n=1}^{\infty}$.要说明 $a+b\in\Cauchy$ 且若 $a\sim c$, $b\sim d$
+        则 $a+b\sim c+d$\quad$\longrightarrow$ 这说明加法是良定义的.
+
+  \item \textbf{乘法可定义：}
+        (b) $a\cdot b:=(a_nb_n)_{n=1}^{\infty}$.要说明 $ab\in\Cauchy$ 且若 $a\sim c$, $b\sim d$
+        则 $ab\sim cd$\quad$\longrightarrow$ 同上, 乘法是良定义的.
+
+  \item \textbf{定义加与乘：}
+        (c) $[a]_{\sim}+[b]_{\sim}=[a+b]_{\sim}$;
+
+\hspace*{8em}$[a]_{\sim}\cdot[b]_{\sim}=[ab]_{\sim}$.
+
+\hspace*{8em}显然 这些运算满足交换律与结合律且乘法对加法有分配律: $(a(b+c)=ab+ac)$
+
+  \item \textbf{证明有理数在新定义的实数域中：}
+        (d) 对于 $r\in\Q$, $r=(r_n)_{n=1}^{\infty}$, $r_n=r$, $n\in\N$.显然 $r\in\Cauchy$.
+
+        定义 $\tau:\Q\to\R$, $\tau(r)=[r]_{\sim}$, $r\in\Q$.注意 $\tau$ 是单射, 且
+        $\tau(r+s)=\tau(r)+\tau(s)$, $\tau(rs)=\tau(r)\tau(s)$.说明 $\tau$ 对这些操作兼容.
+
+  \item \textbf{证明实数是一个域：}
+        (e) 元素 $\tau(0)=[0]_{\sim}$ 和 $\tau(1)=[1]_{\sim}$ 分别是加法和乘法的单位元.
+        $-a:=(-a_n)_{n=1}^{\infty}$, $[a]_{\sim}$ 是 $[a]_{\sim}$ 的逆元.
+
+        (f) 若 $a\ne 0$, 则 $\exists\varepsilon_0\in\Q_{>0}$, $N\in\N$ 满足
+        $|a_n|\ge\varepsilon_0$ for $n\ge N$.定义 $a^{*}=(c_n)_{n=1}^{\infty}$,
+        \[
+          c_n:=0 \ \text{ for } 1\le n\le N-1 \quad\text{and}\quad c_n:=1/a_n \ \text{ for } n\ge N.
+        \]
+        这样 $a^{*}\in\Cauchy$ 且 $[a]_{\sim}\cdot[a^{*}]_{\sim}=[1]_{\sim}$, 即
+        $[a^{*}]_{\sim}=[a]_{\sim}^{-1}$.
+
+        （对于 $n,m\ge N$, 我们有
+        $\bigl|1/a_n-1/a_m\bigr|\le\dfrac{1}{\varepsilon_0^{2}}\,|a_n-a_m|$.）
+
+        (g) 这样就证明了 $(\R,+,\cdot)$ is a field.
+
+  \item \textbf{定义大小关系：}
+        (h) 定义大小：$[a]_{\sim}<[b]_{\sim}:\iff
+        \exists\varepsilon\in\Q_{>0},\ \forall N\in\N:\ a_N+\varepsilon\le b_N$.
+
+        我们需要说明 ``$<$'' is well-defined, connected{\color{gray}（任意两个实数都可以比较）},
+        transitive, compatible with $+,\cdot$.
+
+        (i) 由此 $(\R,+,\cdot,<)$ 是一个 ordered field.
+
+  \item \textbf{证明和有理数原来的大小关系一致：}
+        (j) 对于 $r_1,r_2\in\Q$, 我们有 $r_1<r_2\iff\tau(r_1)<\tau(r_2)$.
+        这证明了 $\tau$ 是与 $<$ 兼容的.
+
+  \item \textbf{将有理数视为实数的一个子集：}
+        (k) 认为 $\Q$ 与 $\tau(\Q)$ 相同.
+
+  \item (l) 在 $\R$ 中引入 $\le$, $>$, $\ge$, $|\cdot|:\R\to\R$.
+        \begin{align*}
+          a\le b &:\iff (a<b)\vee(a=b), &
+          a>b &:\iff b<a, \\
+          a\ge b &:\iff (a=b)\vee(a>b), &
+          |a| &:= \begin{cases}
+                   -a, & a<0,\\
+                    0, & a=0,\\
+                    a, & a>0.
+                 \end{cases}
+        \end{align*}
+
+        (m) $|ab|=|a||b|$, \quad $|a+b|\le|a|+|b|$.
+
+        (n) 引入区间
+
+        (o) 有理数在实数中稠密 density of $\Q$ in $\R$.
+
+        \hspace*{1.5em}If $a,b\in\R$, $a<b$ then exists $r\in\Q$ s.t.\ $r\in(a,b)$.
+
+        \proofhead Let $a_n+\varepsilon\le b_n$ $(n\ge N_1)$.我们选择 $N_2$ s.t.\
+        $|a_n-a_m|$ 和 $|b_n-b_m|\le\varepsilon/4$, $(n,m\ge N_2)$.
+
+        \hspace*{1.5em}取 $N=\max\{N_1,N_2\}$, $r:=a_N+\varepsilon/2$.For $n\ge N$, 我们有
+        \[
+          \underbrace{a_n+\frac{\varepsilon}{4}\le a_N+\frac{\varepsilon}{2}}_{\text{Cauchy Sequence}}
+          = r < r+\frac{\varepsilon}{4}
+          = \Bigl(a_N+\frac{\varepsilon}{2}\Bigr)+\frac{\varepsilon}{4}
+          \le b_N-\frac{\varepsilon}{4}\le b_n.
+        \]
+
+        (p) Dedekind Axiom is satisfied.
+
+        (q) $(\R,+,\cdot,<)$ 是一个满足 Dedekind Axiom 的有序域.
+\end{itemize}
+
+% =====================================================================
+\section*{1.9.\quad Suprema and infima}
+
+\entry{Def. 1.9.1.}
+设 $A\subseteq\R$, 我们说 $A$ 是{\color{red} 有上界}的, 如果存在 $M\in\R$ s.t.\ $x\le M$
+对 $A$ 中每一个 $x$ 都成立.每一个这样的 $M$ 都被称为 $A$ 的一个{\color{red} 上界},
+由上界构成的集合记为 {\color{red} $\UB(A)$}.
+
+相似地, 我们说 $A$ 是{\color{red} 有下界}的, 如果存在 $m\in\R$ s.t.\ $x\ge m$ 对 $A$ 中每一个 $x$
+都成立.每一个这样的 $m$ 都被称为 $A$ 的一个{\color{red} 下界}, 由下界构成的集合记为{\color{red}  $\LB(A)$}.
+
+若一个集合同时有上下界, 那么这个集合是 {\color{red}有界} 的.
+
+设 $a^{+}\in A$, $a^{+}$ 被称为最大值: 若 $x\le a^{+}$ 对 $A$ 中每一个 $x$ 成立,
+记作 $a^{+}=\max A$.
+
+设 $a_{-}\in A$, $a_{-}$ 被称为最小值: 若 $a_{-}\le x$ 对 $A$ 中每一个 $x$ 成立,
+记作 $a_{-}=\min A$.
+
+若 $\UB(A)\ne\varnothing$ 有最小的元素, 我们称之为{\color{red} 上确界（supremum）}{\color{blue}（最小的上界）},
+记为 $\sup A$, \ i.e.\ $\sup(A):=\min(\UB(A))$.
+
+若 $\LB(A)\ne\varnothing$ 有最大的元素, 我们称之为{\color{red} 下确界（infimum）}{\color{blue}（最大的下界）},
+记为 $\inf A$, \ i.e.\ $\inf(A):=\max(\LB(A))$.
+
+\entry{Obs. 1.9.2.}
+\begin{itemize}
+  \item[(a)] 若 $a\in\UB(A)$ and $b>a$, 则 $b\in\UB(A)$.同理, 若 $a\in\LB(A)$ 且 $b<a$,
+        则 $b\in\LB(A)$.
+
+  \item[(b)] $\LB(\R)=\UB(\R)=\varnothing$.
+
+  \item[(c)] $\varnothing$ 是有界的, 但没有上/下确界.
+
+  \item[(d)] $\sup A$ 和 $\inf A$ 都是 unique 的.
+
+  \item[(e)] 若 $\max A$（resp.\ $\min A$）存在, 则 $\max A=\sup A$（resp.\ $\min A=\inf A$）.
+
+  \item[(f)] 每一个非空有限集 $A\subseteq\R$ 都有 maximum 和 minimum.
+
+  \item[(g)] $\max A=-\min(-A)$.\quad $\sup A=-\inf(-A)$.\quad 这里 $-A:=\{-x: x\in A\}$.
+
+        若 $A$ 是有上/下界的, 则 $-A$ 是有下/上界的.
+
+  \item[(h)] 若 $\varnothing\ne A\subseteq\R$ 有上（下）界, $a_0\in\R$, 则下列陈述等价.
+        \begin{itemize}
+          \item $a_0=\sup A$（resp.\ $a_0=\inf A$）.
+          \item $a_0\in\UB(A)$ and $\forall\varepsilon>0\ \exists a\in A:\ a>a_0-\varepsilon$.{\color{blue} ($a_0$是上界且比$a_0$小的都不是上界, $a_0$即为上确界)}
+          
+(resp.\ $a_0\in\LB(A)$ and  $\forall\varepsilon>0\ \exists a\in A:\ a<a_0+\varepsilon$)
+        \end{itemize}
+
+        \begin{center}
+        \begin{tikzpicture}[scale=1.0]
+          \draw (0,0) -- (7,0);
+          \draw (1.5,0) -- (1.5,0.75) -- (5.0,0.75) -- (5.0,0) ;
+          \node[above] at (3.25,0.75) {$\varepsilon$};
+          \node[below=2pt] at (1.5,0) {$a_0-\varepsilon$};
+          \node[below=2pt] at (5.0,0) {$a_0=\sup A$};
+          \draw (3.5,0) -- (3.5,0.4) node[above] {$a$};
+        \end{tikzpicture}
+        \end{center}
+\end{itemize}
+
+\entry{Thm. 1.9.3.}
+任意一个非空的在 $\R$ 中的集合, 若它有上/下界, 则一定有上确界/下确界.
+\proofhead
+令 $P:=\R\setminus\UB(A)$, $Q:=\UB(A)$, 那么：
+\[
+  P\cup Q=\R,\quad P,Q\ne\varnothing,\quad \text{若 } a\in P,\ b\in Q \text{ 则 } a<b.
+\]
+若 $a\in P$, 那么 $\exists b\in A$ s.t.\ $a<b$.取 $a<a'<b$, we obtain $a'\in P$ s.t.\ $a<a'$. {\color{blue} ($a'<b\in A$ 故 $a'$ 不是上界)}
+
+
+{\color{blue} 这里对 $\forall a\in P$, $\exists a'\in P$ s.t.\ $a'>a$.这证明 $P$ 无最大元素.}
+
+根据 Continuity Principle{\color{gray} (For $P,Q$ nonempty, if $P\cup Q=\R$, $P\cap Q=\varnothing$,
+$\forall a\in P, b\in Q: a<b$ and no maximum in $P$, then there exists $b_0<b\in Q$,
+即 $Q$ 有 minimum)}
+
+\hspace*{1.5em}$b_0\in Q$ exists and $b_0\le b$ for every $b\in Q$.\ i.e.\ $b_0=\sup A$.
+
+The case of the infimum proceeds analogously.
+
+\entry{Obs. 1.9.4.}
+一个集合 $I\subseteq\R$ 是一个区间, 当且仅当 for all $x,y\in I$, $x<y$, 我们有
+$[x,y]\subseteq I$.
+
+显然每一个区间都有如上所述的性质.现在假设 $\varnothing\ne I\subseteq\R$ 有这些性质.
+\begin{itemize}
+  \item 若 $I$ 有界, 定义 $a:=\inf I$, $b:=\sup I$.若 $a=b$, 则 $I=\{a\}=[a,a]$.
+
+        \hspace*{1.5em}若 $a<b$, 那么根据 $a$ and/or $b$ 是否属于 $I$,
+        $I\in\{[a,b],(a,b],[a,b),(a,b)\}$.
+
+  \item 若 $I$ 有上界但无下界, 定义 $b:=\sup I$.$I\in\{(-\infty,b],(-\infty,b)\}$.
+
+  \item 若 $I$ 有下界但无上界, 定义 $a:=\inf I$.$I\in\{[a,+\infty),(a,+\infty)\}$.
+
+  \item 若 $I$ 无界, 则 $I=\R$.
+\end{itemize}
+
+% =====================================================================
+\section*{1.10.\quad Uncountability of Real Numbers\quad 实数的不可数性}
+
+\entry{Def. 1.10.1.}
+若 $X$ 是一个集合, 当 $X$ 不是至多可数时称之为不可数.
+
+{\color{blue} 至多可数 $\iff$ finite}
+{\color{gray} $\#X=\#\{1, \cdot, n\}$}
+{\color{blue} or countable}
+{\color{gray} $\#X=\#\N$}
+
+\entry{Thm. 1.10.2.}
+每一个 $\R$ 中的区间若 $\#I\ge 2$, 则 $I$ 不可数.特别的, $\R$ 不可数.
+
+\entry{Cor. 1.10.3.}
+$\Cc$ 是不可数的.
+
+% =====================================================================
+\section*{1.11.\quad Monotone and periodic function\quad 单调函数与周期函数}
+
+\entry{Def. 1.11.1.}
+令 $\varnothing\ne A\subseteq\R$.设 $f\colon A\to\R$.我们称 $f$ 是 increasing
+（resp.\ strictly increasing）, 如果对于 $A$ 中所有的 $x,y$, 条件 $x<y$ 能推出
+$f(x)\le f(y)$（resp.\ $f(x)<f(y)$）.
+
+相似的, 称 $f$ 是 decreasing（resp.\ strictly decreasing）: 如果对 $A$ 中所有的 $x,y$,
+条件 $x<y$ 推出 $f(x)\ge f(y)$（resp.\ $f(x)>f(y)$）.
+
+Increasing 和 Decreasing 的函数都被称为 monotone. Strictly increasing 和
+Strictly decreasing 的函数被称为 strictly monotone. 显然上述定义都适用于数列
+$f\colon\N\to\R$.
+
+我们称一个函数是周期的: 如果存在 $\omega>0$（called a period）使得
+\begin{itemize}
+  \item $\forall x\in A:\ x+\omega,\ x-\omega\in A$.
+  \item $\forall x\in A:\ f(x+\omega)=f(x)$.
+\end{itemize}
+若最小周期存在, we call it fundamental (basic) period.
+
+可以说明 $f$ is increasing（resp.\ strictly increasing）当且仅当 $-f$ 是 decreasing
+（resp.\ strictly decreasing）.
+
+\entry{Example 1.11.2.}
+函数 $f:=\chi_{\Q,\R}$ 是周期的.（对于每一个 $\omega\in\Q_{>0}$ is a period of it）,
+但 $f$ 没有 fundamental period.
+
+% =====================================================================
+\section*{1.12.\quad The completed (extended) set of real numbers}
+
+\[
+  \Rbar:=\R\cup\{-\infty,+\infty\}
+\]
+where $-\infty,+\infty\notin\R$ and $-\infty\ne+\infty$.加法部分地延拓到 $\Rbar$ 中.
+
+\noindent
+$a,b\in\Rbar\Rightarrow a+b=$
+\[
+\begin{array}{c|ccc}
+  b\backslash a & -\infty & \R & +\infty\\ \hline
+  -\infty & -\infty & -\infty & ?\\
+  \R & -\infty & a+b & +\infty\\
+  +\infty & ? & +\infty & +\infty
+\end{array}
+\]
+
+\noindent
+类似地：$a,b\in\Rbar$, $a\cdot b=$
+\[
+\begin{array}{c|ccccc}
+  b\backslash a & -\infty & \R_{<0} & 0 & \R_{>0} & +\infty\\ \hline
+  -\infty & +\infty & +\infty & \color{red} ? & -\infty & -\infty\\
+  \R_{<0} & +\infty & a\cdot b & 0 & a\cdot b & -\infty\\
+  0 & \color{red} ? & 0 & 0 & 0 & \color{red} ?\\
+  \R_{>0} & -\infty & a\cdot b & 0 & a\cdot b & +\infty\\
+  +\infty & -\infty & -\infty & \color{red} ? & +\infty & +\infty
+\end{array}
+\]
+
+更近一步, 将关系 $<$ 延拓到 $x,y\in\Rbar$：
+\[
+  x<y:\iff (x,y\in\R,\ x<y)\ \vee\ (x=-\infty,\ y\in\R\cup\{+\infty\})
+  \ \vee\ (x\in\R\cup\{-\infty\},\ y=+\infty).
+\]
+我们获得了一个 total {\color{gray} （任意两元素可比）}且 transitive 的 relation.现在可将 $\le$, $>$ 和 $\ge$ 延拓到
+$\Rbar$ 上.
+
+$\UB(A)$, $\LB(A)$, $\max A$, $\min A$, $\sup A$ 和 $\inf A$ 均可延拓到 $\Rbar$ 上.
+且由于 $-\infty\le x\le+\infty$ 对每一个 $x\in\Rbar$ 成立, 故所有的 $A\subseteq\Rbar$ 都有界.
+
+更近一步的, 若 $A\ne\varnothing$, 则 $\sup A$ and $\inf A$ 存在.
+\begin{itemize}
+  \item[(i)] 若 $A\cap\R\ne\varnothing$ 且有上界, $\sup A:=\sup(A\cap\R)$
+  \item[(ii)] 若 $A\cap\R\ne\varnothing$ 且无上界, $\sup A:=+\infty$.
+  \item[(iii)] 若 $+\infty\in A$, 则 $\sup A:=+\infty$.
+  \item[(iv)] 若 $A=\{-\infty\}$, 则 $\sup A:=-\infty$.
+\end{itemize}
+同时定义 $\sup\varnothing:=-\infty$, $\inf\varnothing:=+\infty$.{\color{orange} 因此 $\sup$ 不一定大于等于
+$\inf$.}
+
+\entry{Exercise 1.12.1.}
+The mapping $\varphi\colon\Rbar\to[-1,1]$,
+\[
+  \varphi(x):=
+  \begin{cases}
+    \dfrac{x}{1+|x|} & \text{if } x\in\R\\[2mm]
+    \pm 1 & \text{if } x=\pm\infty
+  \end{cases}
+\]
+is a strictly increasing bijection.
+
+% =====================================================================
+\section*{1.13.\quad Complex numbers}
+
+On the set $\Cc:=\R\times\R$, 我们引入运算：
+\begin{itemize}
+  \item 加法：$(x,y)+(u,v):=(x+u,\ y+v)$.
+  \item 乘法（multiplication）：$(x,y)\cdot(u,v):=(xu-yv,\ xv+yu)$.
+\end{itemize}
+
+\entry{Exercise 1.13.1.}
+$(\Cc,+,\cdot)$ 是一个域, where
+\begin{itemize}
+  \item $(0,0)$ 是 neutral element for addition.
+  \item $-(x,y)=(-x,-y)$.
+  \item $(1,0)$ is the neutral element for multiplication.
+  \item $(x,y)^{-1}=\Bigl(\dfrac{x}{x^{2}+y^{2}},\ \dfrac{-y}{x^{2}+y^{2}}\Bigr)$
+        for $(x,y)\ne(0,0)$.
+  \item 映射 $\R\ni x\mapsto(x,0)\in\Cc$ 是一个单射且对运算兼容, 故可认为 $\R\subseteq\Cc$.
+        因此 $x=(x,0)$ for $x\in\R$.
+  \item 令 $i:=(0,1)\in\Cc$. 称$i$为 imaginary unit. Then $i^{2}=-1$ 且
+        $(x,y)=(x,0)+(0,1)\cdot(y,0)=x+iy$.
+\end{itemize}
+
+若 $z=x+iy$, 则
+\begin{align*}
+  x&=:\Rea z &&\text{被称为 } z \text{ 的 real part}.\\
+  y&=:\Ima z &&\text{被称为 } z \text{ 的 imaginary part}.\\
+  |z|&:=\sqrt{x^{2}+y^{2}} &&\text{被称为 } z \text{ 的模（modulus）}.\\
+  \bar z&:=x-iy && z \text{ 的共轭 (conjugate) }.
+\end{align*}
+
+\entry{Exercise 1.13.2.}
+Let $w,z=x+iy\in\Cc$. Then
+\begin{itemize}
+  \item[(a)] $\overline{\bar z}=z$.
+  \item[(b)] $\bar z=z\iff z=x\in\R$.
+  \item[(c)] $x=\Rea z=\tfrac12(z+\bar z)$, \quad
+        $y=\Ima z=\dfrac{1}{2i}(z-\bar z)$.
+  \item[(d)] $|\bar z|=|z|$.
+  \item[(e)] $|z|^{2}=z\cdot\bar z$.
+  \item[(f)] 共轭运算 $\Cc\ni z\mapsto\bar z\in\Cc$ 对 $+$ 和 $\cdot$ 兼容, 即
+        $\overline{w+z}=\bar w+\bar z$, \ $\overline{wz}=\bar w\cdot\bar z$.
+  \item[(g)] $|wz|=|w||z|$.
+  \item[(h)] $\max\{|x|,|y|\}\le|z|\le\sqrt{2}\max\{|x|,|y|\}$, \quad
+        $|z|\le|x|+|y|$.
+        \[
+          \left.\begin{aligned}
+            |x|\le\max\{|x|,|y|\}\ \Rightarrow\ |x|^{2}\le\max^{2}\{|x|,|y|\}\\
+            |y|\le\max\{|x|,|y|\}\ \Rightarrow\ |y|^{2}\le\max^{2}\{|x|,|y|\}
+          \end{aligned}\right\}
+          \Rightarrow\ |x|^{2}+|y|^{2}\le 2\max^{2}\{|x|,|y|\}
+        \]
+        \[
+          \Rightarrow\ |z|=\sqrt{|x|^{2}+|y|^{2}}\le\sqrt{2}\max\{|x|,|y|\}.
+        \]
+  \item[(i)] triangle inequality：$\bigl||w|-|z|\bigr|\le|w+z|\le|w|+|z|$.
+  \item[(j)] $\overline{\Bigl(\dfrac{1}{z}\Bigr)}=\dfrac{1}{\bar z}$\quad for $z\ne 0$.
+\end{itemize}
+
+\entry{Thm. 1.13.3.（Schwarz inequality）}
+For arbitrary $a_1,\cdots,a_n\in\Cc$, $b_1,\cdots,b_n\in\Cc$, we have
+\[
+  \Biggl|\sum_{j=1}^{n} a_j\overline{b_j}\Biggr|^{2}
+  \ \le\ \Biggl(\sum_{j=1}^{n}|a_j|^{2}\Biggr)
+               \Biggl(\sum_{j=1}^{n}|b_j|^{2}\Biggr).
+\]
+with equality iff the vectors $(a_1,\cdots,a_n)$ and $(b_1,\cdots,b_n)$ are
+$\Cc$-linearly dependent.
+
+\proofhead
+Let
+\[
+  A=\sum_{j=1}^{n}|a_j|^{2},\qquad
+  B=\sum_{j=1}^{n}|b_j|^{2},\qquad
+  C=\sum_{j=1}^{n}a_j\overline{b_j}.
+\]
+If $AB=0$ then the theorem is obvious. So assume $AB>0$.
+We want to prove $|C|^{2}\le A\cdot B$.
+\begin{align*}
+  0\le\sum_{j=1}^{n}\bigl|Ba_j-Cb_j\bigr|^{2}
+  &=\sum_{j=1}^{n}(Ba_j-Cb_j)\overline{(Ba_j-Cb_j)}\\
+  &=B^{2}\sum_{j=1}^{n}|a_j|^{2}-B\bar C\sum_{j=1}^{n}a_j\bar b_j
+    -CB\sum_{j=1}^{n}\bar a_jb_j+|C|^{2}\sum_{j=1}^{n}|b_j|^{2}\\
+  &=B^{2}A-B\bar C C-CB\bar C+|C|^{2}B
+   =B^{2}A-B|C|^{2}\\
+  &=B\bigl(BA-|C|^{2}\bigr)
+\end{align*}
+$\Rightarrow\ |C|^{2}\le AB$ and the inequality holds iff $Ba_j=Cb_j$, $j=1,\cdots,n$.
+
+% =====================================================================
+\section*{2.1.\quad Numerical Sequences}
+
+We still temporarily consider only numerical sequences
+$(a_n)_{n=1}^{\infty}\subseteq\K$, where $\K\in\{\R,\Cc\}$.
+
+\entry{Def. 2.1.1.}
+我们称一个数列 $(a_n)_{n=1}^{\infty}$ 是 {\color{red} convergent to a number} $g\in\K$ 若：
+\[
+  \forall\varepsilon>0,\ \ \exists N\in\K\ \ \forall n\ge N:\ |a_n-g|\le\varepsilon.
+\]
+We then write $g=\lim_{n\to\infty}a_n$ or $a_n\to g$, and call $g$ the limit of the
+sequence.
+
+我们称一个数列 $(a_n)_{n=1}^{\infty}$ 是 {\color{red} Cauchy Sequence} 若：
+\[
+  \forall\varepsilon>0,\ \ \exists N\in\K\ \ \forall m,n\ge N:\ |a_n-a_m|\le\varepsilon.
+\]
+
+我们称 a property ``$W$'' \textbf{holds for almost all terms} of a sequence
+$(a_n)_{n=1}^{\infty}$ if 存在 $N\in\N$ s.t. $a_n$ 有性质 $W$ for all $n\ge N$.
+
+\entry{Obs. 2.1.2.}
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+  \item 一个数列只能收敛到一个极限.
+
+  \item 若 $a_n=c=\mathrm{Const}$ for almost all $n\in\N$, then $a_n\to c$.
+
+  \item $\dfrac{1}{n}\to 0$
+
+  \item Every convergent sequence is a Cauchy Sequence.
+
+  \item Every Cauchy Sequence is bounded.
+
+  \item 若 $a_n=b_n$ for almost all $n\in\N$ 且 $a_n\to g$, 则 $b_n\to g$.
+
+  \item 若 $a_n=b_n$ for almost all $n\in\N$ 且 $(a_n)_{n=1}^{\infty}$ 是柯西数列,
+        则 $(b_n)_{n=1}^{\infty}$ 也是柯西数列.
+
+  \item 对于 $(a_n)_{n=1}^{\infty},(b_n)_{n=1}^{\infty}\subseteq\R$ 和 $a,b\in\R$, 我们有：
+        $a_n+ib_n\to a+ib\iff a_n\to a$ 且 $b_n\to b$.
+
+        \hspace*{1.5em}类似的, $(a_n+ib_n)_{n=1}^{\infty}$ 是 Cauchy Sequence 当且仅当
+        $(a_n)_{n=1}^{\infty}$ 和 $(b_n)_{n=1}^{\infty}$ 都是柯西数列.
+
+  \item 若 $a_n\to a$, $b_n\to b$, 则 $a_n+b_n\to a+b$.
+
+  \item 若 $a_n\to a$, $b_n\to b$, 则 $a_nb_n\to ab$.
+
+  \item 若 $a_n\to a$ 且 $a\ne 0$, 则 $\dfrac{1}{a_n}\to\dfrac{1}{a}$.
+
+  \item 若 $\R^{+}\ni a_n\to a\ge 0$, 则 $\sqrt{a_n}\to\sqrt{a}$.
+
+  \item 若 $a_n\to g$, 则 $|a_n|\to|g|$.
+
+  \item 对于 $(a_n)_{n=1}^{\infty}$ 和 $(b_n)_{n=1}^{\infty}\subseteq\R$ 及 $a,b\in\R$,
+        若 $a_n\to a$, $b_n\to b$ 且 $a<b$, 则 $a_n<b_n$ for almost all $n\in\N$.
+
+  \item 对于 $(a_n)_{n=1}^{\infty}$ 和 $(b_n)_{n=1}^{\infty}\subseteq\R$ 及 $a,b\in\R$,
+        若 $a_n\to a$, $b_n\to b$ 且 $a_n\le b_n$ for almost all $n\in\N$, 则 $a\le b$.
+
+  \item {\color{red} Squeeze Theorem.} 若 $a_n\le b_n\le c_n$ for almost all $n\in\N$ 且
+        $a_n\to g$, $c_n\to g$, 则 $b_n\to g$.
+
+  \item 若 $(a_n)_{n=1}^{\infty}\subseteq\R$ 是 increasing 且有上界, 则
+        $(a_n)_{n=1}^{\infty}$ 收敛 且
+        $\lim\limits_{n\to\infty}a_n=\sup\{a_1,a_2,\cdots\}$.
+
+  \item 若 $(a_n)_{n=1}^{\infty}\subseteq\R$ 是 decreasing 且有下界, 则
+        $(a_n)_{n=1}^{\infty}$ 收敛 且
+        $\lim\limits_{n\to\infty}a_n=\inf\{a_1,a_2,\cdots\}$.
+
+  \item 若 $a_n\to g$, then $a_{n_k}\to g$ 对于任意子列 $(a_{n_k})_{k=1}^{\infty}$.
+
+  \item 若 $(a_n)_{n=1}^{\infty}$ 是柯西数列 且 $a_{n_k}\to g$, 则 $a_n\to g$.
+\end{enumerate}
+
+\proofhead
+\begin{enumerate}[label=\arabic*.,start=4,itemsep=2pt]
+  \item Let $a_n\to g$ and $\varepsilon>0$. Choose $N$ with $|a_n-g|\le\varepsilon/2$
+        for $n\ge N$. For $n,m\ge N$, $|a_n-a_m|\le|a_n-g|+|g-a_m|\le\varepsilon$.
+
+  \item[19.] Let $n_1<n_2<\cdots$ be the indices of the subsequence.
+        Then $n_k\ge k$ for all $k$.
+\end{enumerate}
+
+\entry{Obs. 2.1.3.}
+考虑 G.P. $(q^{n})_{n=1}^{\infty}$, where $q\in\Cc$. 则：
+\begin{itemize}
+  \item for $|q|<1$, 该数列收敛至 0;
+  \item for $|q|>1$, 该数列发散;
+  \item for $q=1$, 该数列收敛至 1;
+  \item for $q=-1$, 该数列发散.
+\end{itemize}
+
+\entry{Remark 2.1.4.}
+注意上面的四种情况并没有覆盖 $\Cc$: 满足 $|q|=1$ and $q\notin\{1,-1\}$ 的并没有被覆盖.
+
+事实上, 下式成立: 若 $|q|=1$ 且 $q\ne 1$, 则 $(q^{n})$ 发散.
+
+\entry{Theorem 2.1.5.（{\color{red} Bolzano--Weierstrass Theorem}）}
+从一个有界的数列 $(a_n)_{n=1}^{\infty}\subseteq\R$ 中我们可以选出一个收敛的子列.
+
+\entry{Def. 2.1.6.}
+集合 $A\subseteq\K$ 是有界的 如果存在 $M\ge 0$ such that $|z|\le M$ for all $z\in A$.
+
+一个数列 $(a_n)_{n=1}^{\infty}\subseteq\K$ 是有界的 当集合 $\{a_n : n\in\N\}$ 是有界的.
+
+\entry{Cor. 2.1.7.}
+{\color{red} Bolzano--Weierstrass Theorem} for complex numbers.
+
+\entry{Def. 2.1.8.}
+设 $(a_n)_{n=1}^{\infty}\subseteq\R$, 我们称数列 $(a_n)_{n=1}^{\infty}$ 收敛到 $+\infty$
+（resp $-\infty$）如果
+\[
+  \forall M\in\R\ \ \exists N\in\N\ \ \forall n\ge N:\ a_n\ge M
+  \qquad(\text{resp. } a_n\le M).
+\]
+我们记 $\lim\limits_{n\to\infty}a_n=+\infty$（resp $-\infty$）, 或
+$a_n\to+\infty$（resp. $-\infty$）.
+
+% =====================================================================
+\section*{2.2.\quad Roots and Powers}
+
+\entry{Thm. 2.2.1.}
+对于每一个 $a\in\R_{+}$ 和 $n\in\N$, 有且仅有一个 $p\in\R_{+}$ 使得 $a=p^{n}$.
+记作 $p=:\sqrt[n]{a}$, 将 $p$ 称为 {\color{red} the $n$-th root of $a$}.
+
+\proofhead\hspace{0.5em}$a=0$ 显然成立. 下面假设 $a>0$ 且 $n\ge 2$.
+
+\noindent\hspace*{1.5em}\textbf{唯一性:} 若 $p_1<p_2$, 根据有序域公理 P4
+($\forall a,b,c\in\F$, $(0<a\wedge b<c)\Rightarrow a\cdot b<a\cdot c$), $p_1^{n}<p_2^{n}$.
+
+\noindent\hspace*{1.5em}\textbf{存在性:} $a=1$ 时显然成立. 下设 $a\ne 1$ 且 $a>1$.
+
+\hspace*{3em}假设我们已知 $a$ 的 $n$-th root 存在 for $a>1$. 令 $0<a<1$, 存在
+$\xi\in\R_{>0}$ 满足 $\xi^{n}=\dfrac{1}{a}$, 此时 $\Bigl(\dfrac{1}{\xi}\Bigr)^{n}=a$.
+
+\hspace*{3em}现在设 $a>1$, 为了证明存在性, 定义
+$A:=\bigl\{\xi\in\R_{>0}:\ \xi^{n}\le a\bigr\}$. 显然 $1\in A$.
+
+\hspace*{3em}进一步的, 若 $\xi\in A$, 则 $\xi\le a$ (for $\xi>a$, by (P4),
+$\xi^{n}>a^{n}>a$). 因此 $A$ 是有上界的. 令 $p:=\sup A$.
+
+\hspace*{3em}存在一个不减的数列 $(\xi_s)_{s=1}^{\infty}\subseteq A$ 满足 $\xi_s\to p$.
+此时 $\xi_s^{n}\to p^{n}\le a$, 故 $p\in A$.
+
+\hspace*{3em}我们知道 for $0<x<y$,
+\[
+  y^{n}-x^{n}=(y-x)\bigl(y^{n-1}+y^{n-2}x+\cdots+x^{n-1}\bigr)<n(y-x)\,y^{n-1}.
+\]
+\hspace*{3em}若 $p^{n}<a$, 则令 $x:=p$, $y:=p+h$,
+$h:=\min\Bigl\{1,\ \dfrac{a-p^{n}}{n(p+1)^{n-1}}\Bigr\}$. 代入上述不等式, 得:
+\[
+  (p+h)^{n}-p^{n}=nh(p+h)^{n-1}\le nh(p+1)^{n-1}\le a-p^{n}.
+\]
+\hspace*{3em}这意味着 $p+h\in A$. Contradiction. 故 $p^{n}=a$. \hfill$\square$
+
+\entry{Obs. 2.2.2.}
+对于 $a,b\ge 0$ 和 $m,n\in\N$.
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+  \item $\sqrt[n]{ab}=\sqrt[n]{a}\cdot\sqrt[n]{b}$.
+  \item $\sqrt[n]{\sqrt[m]{a}}=\sqrt[mn]{a}$.
+  \item 若 $b>0$, 则 $\sqrt[n]{a/b}=\sqrt[n]{a}/\sqrt[n]{b}$.
+  \item 若 $a<b$, 则 $\sqrt[n]{a}<\sqrt[n]{b}$.
+  \item 若 $[0,+\infty)\ni a_s\to a$, 则 $\sqrt[n]{a_s}\to\sqrt[n]{a}$.
+  \item 若 $0<a<1$, 则 $\sqrt[n]{a}<\sqrt[n+1]{a}$.
+  \item 若 $a>1$, 则 $\sqrt[n]{a}>\sqrt[n+1]{a}$.
+\end{enumerate}
+
+\proofhead\hspace{0.5em}5. 首先证明 $a\ge 0$:
+
+\hspace*{1.5em}将 Obs.2.1.2 的第 15 条应用于常数列 $0$ 和 $(a_s)$ 上, 使用 $0\le a_s$
+for all $s$, 于是 $\sqrt[n]{a}$ 是有定义的.
+
+\hspace*{1.5em}\textbf{Claim.} 对于所有的 $x,y\ge 0$,
+$\bigl|\sqrt[n]{x}-\sqrt[n]{y}\bigr|\le\sqrt[n]{|x-y|}$. (引理最后再证).
+
+\hspace*{1.5em}现在令 $\varepsilon>0$ 同时选择 $N$ 使 $|a_s-a|\le\varepsilon^{n}$
+for $s\ge N$. 对于 $s\ge N$, 根据 Claim 和 Obs.2.2.2 第 4 条
+(若 $a<b$, 则 $\sqrt[n]{a}<\sqrt[n]{b}$) 以及 Thm 2.2.1,
+\[
+  \bigl|\sqrt[n]{a_s}-\sqrt[n]{a}\bigr|\le\sqrt[n]{|a_s-a|}\le\sqrt[n]{\varepsilon^{n}}=\varepsilon.
+\]
+
+\hspace*{1.5em}下证引理: For all $x,y\ge 0$,
+$\bigl|\sqrt[n]{x}-\sqrt[n]{y}\bigr|\le\sqrt[n]{|x-y|}$.
+
+\hspace*{3em}由对称性, 不妨设 $x\ge y$. 令 $u=\sqrt[n]{x}$, $v=\sqrt[n]{y}$, 则
+$u\ge v\ge 0$ (根据 Obs.2.2.2 第 4 条).
+
+\hspace*{3em}$n=1$ 显然.
+
+\hspace*{3em}$n\ge 2$ 时,
+$x-y=u^{n}-v^{n}=(u-v)\sum_{j=0}^{n-1}u^{n-1-j}v^{j}\ge(u-v)u^{n-1}
+\ge(u-v)(u-v)^{n-1}=(u-v)^{n}$.
+
+\hspace*{3em}因此 $(u-v)^{n}\le\bigl(\sqrt[n]{|x-y|}\bigr)^{n}$.
+故 $u-v\le\sqrt[n]{|x-y|}$. 引理得证.
+
+\entry{Def. 2.2.3.}
+For $a>0$ and $q:=\dfrac{l}{m}\in\Q$, $l\in\Z$, $m\in\N$, 我们定义
+$a^{q}:=\bigl(\sqrt[m]{a}\bigr)^{l}$.
+
+\entry{Obs. 2.2.4.}
+若 $n$ 是奇数, $\sqrt[n]{a}$ 的定义可以延拓到 $a<0$ 上.
+$\sqrt[n]{a}:=-\sqrt[n]{-a}$.
+
+\entry{Obs. 2.2.5.}
+对于 $a,b>0$ 和 $q_1,q_2,q_3\in\Q$.
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+  \item $1^{q}=1$.
+  \item $a^{0}=1$.
+  \item $(a\cdot b)^{q}=a^{q}\cdot b^{q}$.
+  \item $a^{q_1+q_2}=a^{q_1}\cdot a^{q_2}$; 特别的, $a^{-q}=1/a^{q}$.
+  \item $(a^{q_1})^{q_2}=a^{q_1q_2}$.
+  \item 若 $q>0$, $a<b$, 则 $a^{q}<b^{q}$, 也即: for $q\in\Q_{>0}$, 函数
+        $\R_{>0}\ni x\mapsto x^{q}\in\R_{>0}$ 是 strictly increasing.
+  \item 若 $q<0$, $a<b$, 则 $a^{q}>b^{q}$, 也即: for $q\in\Q_{<0}$, 函数
+        $\R_{>0}\ni x\mapsto x^{q}\in\R_{>0}$ 是 strictly decreasing.
+  \item 若 $a>1$, $q_1<q_2$, 则 $a^{q_1}<a^{q_2}$, 也即: for $a>1$, 函数
+        $\Q\ni x\mapsto a^{x}\in\R_{>0}$ 是 strictly increasing.
+  \item 若 $0<a<1$, $q_1<q_2$, 则 $a^{q_1}>a^{q_2}$, 也即: for $0<a<1$, 函数
+        $\Q\ni x\mapsto a^{x}\in\R_{>0}$ 是 strictly decreasing.
+\end{enumerate}
+
+\entry{Def. 2.2.6.}
+对于 $a\ge 1$ 和 $x\in\R$, 定义 $a^{x}:=\sup\{a^{q}:\ q\in\Q,\ q\le x\}$.
+
+\hspace*{1.5em}对于 $0<a<1$ 和 $x\in\R$, 定义 $a^{x}:=\Bigl(\dfrac{1}{a}\Bigr)^{x}$.
+
+\entry{Obs. 2.2.7.}
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+  \item 若 $x\in\Q$, 则 $a^{x}$ (按照刚刚定义的) 与之前定义相容.
+  \item $1^{x}=1$ 对所有 $x\in\R$ 成立.
+  \item 若 $a>1$, $x\in\R\setminus\Q$, $(q_n)_{n=1}^{\infty}\subseteq\Q$ 满足
+        $q_n\to x$ 且 $q_n<x$, $n\in\N$, 则 $a^{q_n}\to a^{x}$.
+\end{enumerate}
+
+\proofhead\hspace{0.5em}3. 显然 $a^{q_n}\le a^{x}$. For $\varepsilon>0$ 令
+$\Q\ni q'<x$ such that $a^{q'}>a^{x}-\varepsilon$. 令 $N\in\N$ such that $q_n>q'$
+for $n\ge N$. 则 $a^{q_n}>a^{q'}>a^{x}-\varepsilon$ for $n\ge N$.
+
+\entry{Thm. 2.2.8.}
+Let $a>0$ and $(b_n)_{n=1}^{\infty}\subseteq\Q$.
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+  \item $\sqrt[n]{a}\to 1$.
+  \item If $b_n\to\pm\infty$, 则 $a^{1/b_n}\to 1$.
+  \item 若 $b_n\to 0$, 则 $a^{b_n}\to 1$.
+  \item 若 $b_n\to x\in\R$, 则 $a^{b_n}\to a^{x}$.
+        （据此可将 2.2.5 推广至任意实数幂）
+\end{enumerate}
+
+\proofhead\hspace{0.5em}1. 对于 $a>1$, 将 $\sqrt[n]{a}=1+\delta_n$, 则
+$a=(1+\delta_n)^{n}\ge 1+n\delta_n$ (伯努利不等式), 故
+$\delta_n=\dfrac{a-1}{n}\to 0$.
+
+\hspace*{1.5em}对于 $0<a<1$, 取 $\dfrac{1}{a}$ 即可.
+
+\hspace*{1.5em}2. Assume $a>1$ and $b_n>1$. 令 $k_n\in\N$ 满足 $k_n\le b_n<k_n+1$.
+则 $k_n\to+\infty$ 且 $1<a^{1/b_n}\le a^{1/k_n}\to 1$, by 1.
+
+\hspace*{1.5em}3. By 2.
+
+\hspace*{1.5em}4. By 3 和 definition.
+
+\entry{Ex. 2.2.9.}
+Let $0<a_1<\cdots<a_k$. Then
+\[
+  \lim_{n\to\infty}\sqrt[n]{a_1^{n}+a_2^{n}+\cdots+a_k^{n}}=a_k.
+\]
+\proofhead\hspace{0.5em}
+$a_k\le\sqrt[n]{a_1^{n}+\cdots+a_k^{n}}\le\sqrt[n]{k\,a_k^{n}}=\sqrt[n]{k}\,a_k\to a_k$.
+
+\entry{Obs. 2.2.10}
+即 2.2.5 的实数版本.
+
+\entry{Thm. 2.2.11.}
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+  \item For any sequence $(b_n)_{n=1}^{\infty}$, 若 $b_n\to+\infty$, then
+        $a^{1/b_n}\to 1$.
+  \item For any sequence $(b_n)_{n=1}^{\infty}$, 若 $b_n\to 0$, then
+        $a^{b_n}\to 1$.
+  \item 若 $x_n\to x$, 则 $a^{x_n}\to a^{x}$.
+  \item 若 $x_n\to x$ 同时 $a_n\to 1$, 则 $a_n^{x_n}\to 1$.
+  \item 若 $x_n\to x$ 同时 $a_n\to a$, 则 $a_n^{x_n}\to a^{x}$.
+\end{enumerate}
+
+\proofhead\hspace{0.5em}1. For $b_n>1$, let $k_n\le b_n<k_n+1$, 则
+$1<a^{1/b_n}\le a^{1/k_n}\to 1$.
+
+\hspace*{1.5em}2. 同 1.
+
+\hspace*{1.5em}3. 对于 $a>1$, 选择 $q_n\in\Q$ 使 $|q_n-x_n|\le 1/n$. 则 $q_n\to x$.
+So $a^{q_n}\to a^{x}$. 此时 $a^{x_n}=a^{q_n}\cdot a^{x_n-q_n}\to a^{x}$.
+
+\hspace*{1.5em}4. 设 $a_n\ge 1$ 且 $x_n\in[p,q]$, 则 $a_n^{p}\le a_n^{x_n}\le a_n^{q}$.
+不等号两侧均趋于 1.
+
+\hspace*{1.5em}5. 由 3 和 4 可知.
+
+\vspace{0.6em}
+\noindent
+An important table about $1^{\infty}$, $0^{0}$ and $\infty^{0}$.
+\[
+\begin{array}{c|ccccc}
+  x\backslash a & 0 & (0,1) & 1 & (1,+\infty) & +\infty\\ \hline
+  -\infty & +\infty & +\infty & 1^{\infty} & 0 & 0\\
+  (-\infty,0) & +\infty & a^{x} & 1 & a^{x} & 0\\
+  0 & 0^{0} & 1 & 1 & 1 & \infty^{0}\\
+  (0,+\infty) & 0 & a^{x} & 1 & a^{x} & +\infty\\
+  +\infty & 0 & 0 & 1^{\infty} & +\infty & +\infty
+\end{array}
+\]
+
+\entry{Thm. 2.2.13.}
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+  \item $\sqrt[n]{n}\to 1$
+  \item 若 $a_n\to+\infty$, 则 $a_n^{1/a_n}\to 1$.
+\end{enumerate}
+
+\proofhead\hspace{0.5em}1. $\sqrt[n]{n}=:1+\delta_n$,
+$n=(1+\delta_n)^{n}\ge 1+\binom{n}{2}\delta_n^{2}$, 故
+$0\le\delta_n\le\sqrt{2/n}$.
+
+\hspace*{1.5em}2. Let $k_n\in\N$, $k_n\le a_n<k_n+1$. Then
+\[
+  1\le a_n^{1/a_n}
+  \le\biggl((k_n+1)^{\frac{1}{k_n+1}}\biggr)^{\frac{k_n+1}{k_n}}.
+\]
+
+\end{document}
