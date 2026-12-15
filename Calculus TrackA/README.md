@@ -1,4 +1,4 @@
-# Calculus Track A 笔记整理（1.6 – 1.13, 2.1 – 2.2）
+# Calculus Track A 笔记整理（1.6 – 1.13, 2.1 – 2.3）
 
 > 本资料依据 Weronika Czerniawska 在 Westlake University 2026 秋季学期
 > Calculus Track A 的上课讲义，由 omoAlexomo 整理，版权所有.
@@ -17,19 +17,20 @@
 | 1.13 | 复数 Complex numbers |
 | 2.1 | 数列 Numerical Sequences |
 | 2.2 | 根与幂 Roots and Powers |
+| 2.3 | 数 e The number e |
 
 ## 文件
 
-- `微积分笔记合集_1.6-2.2.tex` — LaTeX 源码
-- `微积分笔记合集_1.6-2.2.pdf` — 编译好的成品（13 页，含版权声明与全篇水印）
+- `微积分笔记合集_1.6-2.3.tex` — LaTeX 源码
+- `微积分笔记合集_1.6-2.3.pdf` — 编译好的成品（14 页，含版权声明与全篇水印）
 
 ## 编译
 
 需要 **XeLaTeX**（含 `ctex` 宏包与 TikZ）：
 
 ```powershell
-xelatex 微积分笔记合集_1.6-2.2.tex
-xelatex 微积分笔记合集_1.6-2.2.tex
+xelatex 微积分笔记合集_1.6-2.3.tex
+xelatex 微积分笔记合集_1.6-2.3.tex
 ```
 
 源码第一行是 `% !TeX program = xelatex`，TeXworks 等编辑器会自动切到 XeLaTeX；

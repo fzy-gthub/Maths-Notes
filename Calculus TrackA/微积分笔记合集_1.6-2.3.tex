@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.2）
+% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.3）
 % 由手写笔记 PDF 忠实转录；数学内容与编号均沿用原稿，仅做排版规范化。
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 
@@ -70,7 +70,7 @@
 
 \begin{center}
   {\Large\bfseries 微积分 TrackA \; 笔记整理}\\[2pt]
-  {\large 第 1 章：预备知识（1.6 -- 1.13）\quad·\quad 第 2 章：2.1 数列, 2.2 根与幂}
+  {\large 第 1 章：预备知识（1.6 -- 1.13）\quad·\quad 第 2 章：2.1 数列, 2.2 根与幂, 2.3 数 e}
 \end{center}
 \vspace{0.6em}
 
@@ -973,5 +973,84 @@ $0\le\delta_n\le\sqrt{2/n}$.
   1\le a_n^{1/a_n}
   \le\biggl((k_n+1)^{\frac{1}{k_n+1}}\biggr)^{\frac{k_n+1}{k_n}}.
 \]
+
+
+% =====================================================================
+\section*{2.3.\quad The number $e$}
+
+\entry{Thm. 2.3.1.}
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+  \item 定义 $e_n:=\Bigl(1+\dfrac{1}{n}\Bigr)^{n}$, $n\in\N$. 则
+        $e_n<e_{n+1}<3$ for all $n\in\N$. 因此, 数列
+        $(e_n)_{n=1}^{\infty}$ 收敛, 其极限记为 $e$.
+
+  \item 令 $S_n:=\displaystyle\sum_{k=0}^{n}\dfrac{1}{k!}$, $n\in\N_0$.
+        则 $S_n\to e$.
+
+  \item 对于任意 $n\ge 2$, 存在 $t_n\in(0,1)$ such that
+        $e=S_n+\dfrac{t_n}{n!\,n}$.
+
+  \item 若 $a_n\to+\infty$, 则
+        $\Bigl(1+\dfrac{1}{a_n}\Bigr)^{a_n}\to e$.
+
+  \item 若 $a_n\to 0$, 则 $(1+a_n)^{1/a_n}\to e$.
+
+  \item $\Bigl(1+\dfrac{x}{n}\Bigr)^{n}\to e^{x}$ for $x\in\R$.
+
+  \item $e\notin\Q$.
+\end{enumerate}
+
+\proofhead
+\noindent(1) 根据二项式定理,
+\[
+  e_n=\sum_{k=0}^{n}\binom{n}{k}\frac{1}{n^{k}}
+      =\sum_{k=0}^{n}\frac{1}{k!}\Bigl(1-\frac{1}{n}\Bigr)\cdots
+       \Bigl(1-\frac{k-1}{n}\Bigr).
+\]
+这是严格单增的, 且
+\[
+  e_n\le 1+1+\frac{1}{2!}+\cdots+\frac{1}{n!}
+       \le 1+1+\frac{1}{2}+\cdots+\frac{1}{2^{n-1}}<3.
+\]
+
+\noindent(2) 我们有 $e_n<S_n$, 且对于 $k\ge n$,
+\[
+  e_k\ge 1+1+\frac{1}{2!}\Bigl(1-\frac{1}{k}\Bigr)+\cdots
+       +\frac{1}{n!}\Bigl(1-\frac{1}{k}\Bigr)\cdots
+        \Bigl(1-\frac{n-1}{k}\Bigr).
+\]
+令 $k\to\infty$ 给出 $e\ge S_n$. 又 $S_n>e_n$, so $e\le\lim S_n$, 进而取等.
+
+\noindent(3) 我们有
+\[
+  S_{n+k}-S_n=\frac{1}{(n+1)!}+\cdots+\frac{1}{(n+k)!}
+  \approx\frac{1}{(n+1)!}\Bigl(1+\frac{1}{n+2}+\cdots\Bigr)
+  \le\frac{1}{(n+1)!}\cdot\frac{n+2}{n+1}.
+\]
+令 $k\to\infty$, 有
+\[
+  e-S_n\le\frac{1}{n!\,n}\cdot\frac{n(n+2)}{(n+1)^{2}}
+        <\frac{1}{n!\,n}.
+\]
+因此 $e=S_n+\dfrac{t_n}{n!\,n}$ 对于一个 $t_n\in(0,1)$.
+
+\noindent(4) 若 $a_n\to+\infty$, 令 $k_n\le a_n<k_n+1$. 则
+\[
+  \Bigl(1+\frac{1}{k_n+1}\Bigr)^{k_n}
+  \le\Bigl(1+\frac{1}{a_n}\Bigr)^{a_n}
+  \le\Bigl(1+\frac{1}{k_n}\Bigr)^{k_n+1},
+\]
+两侧均趋于 $e$.
+
+\noindent(5) 见 (4).
+
+\noindent(6) 见 (5) with $a_n=\dfrac{x}{n}$:
+\[
+  \Bigl(1+\frac{x}{n}\Bigr)^{n}
+  =\Biggl(\Bigl(1+\frac{x}{n}\Bigr)^{n/x}\Biggr)^{x}\to e^{x}.
+\]
+
+\noindent(7) 若 $e=\dfrac{m}{n}$ ($n\ge 2$), 则根据 (3),
+$n!\,e-n!\,S_n=\dfrac{t_n}{n}$. 左侧为整数, 右侧在 $(0,1)$ 之间, 矛盾.
 
 \end{document}
