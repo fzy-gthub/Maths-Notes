@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.3）
+% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.4）
 % 由手写笔记 PDF 忠实转录；数学内容与编号均沿用原稿，仅做排版规范化。
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 
@@ -70,7 +70,7 @@
 
 \begin{center}
   {\Large\bfseries 微积分 TrackA \; 笔记整理}\\[2pt]
-  {\large 第 1 章：预备知识（1.6 -- 1.13）\quad·\quad 第 2 章：2.1 数列, 2.2 根与幂, 2.3 数 e}
+  {\large 第 1 章：预备知识（1.6 -- 1.13）\quad·\quad 第 2 章：2.1 数列, 2.2 根与幂, 2.3 数 e, 2.4 Limsup 和 Liminf}
 \end{center}
 \vspace{0.6em}
 
@@ -1068,5 +1068,62 @@ $0\le\delta_n\le\sqrt{2/n}$.
 
 \noindent(7) 若 $e=\dfrac{m}{n}$ ($n\ge 2$), 则根据 (3),
 $n!\,e-n!\,S_n=\dfrac{t_n}{n}$. 左侧为整数, 右侧在 $(0,1)$ 之间, 矛盾.
+
+
+% =====================================================================
+\section*{2.4.\quad Limsup 和 Liminf}
+
+令 $a=(a_n)_{n=1}^{\infty}\subseteq\R$ 为任意实数列, 定义
+\[
+  S(a):=\bigl\{g\in\Rbar:\ \exists \text{ subsequence } (a_{n_k})_{k=1}^{\infty}:\ a_{n_k}\to g\bigr\}.
+\]
+定义 limit superior 和 limit inferior 如下:
+\[
+  \limsup_{n\to\infty}a_n:=\sup S(a),\qquad
+  \liminf_{n\to\infty}a_n:=\inf S(a).
+\]
+
+\entry{Obs. 2.4.1.}
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+  \item $\liminf\limits_{n\to\infty}a_n\le\limsup\limits_{n\to\infty}a_n$.
+
+  \item 若 $\lim\limits_{n\to\infty}a_n=g\in\Rbar$, 则
+        $\liminf\limits_{n\to\infty}a_n=\limsup\limits_{n\to\infty}a_n=g$.
+
+  \item $\limsup\limits_{n\to\infty}a_n,\ \liminf\limits_{n\to\infty}a_n\in S(a)$.
+
+  \item 若 $\liminf\limits_{n\to\infty}=\limsup\limits_{n\to\infty}a_n=:g$, 则
+        $\lim\limits_{n\to\infty}a_n=g$.
+
+  \item 若 $g:=\limsup\limits_{n\to\infty}a_n<+\infty$, 则对于任意 $M>g$,
+        存在 $N\in\N$ 使 $a_n\le M$ 对所有 $n\ge N$ 成立.
+
+  \item 若 $g:=\liminf\limits_{n\to\infty}a_n>-\infty$, 则对于任意 $M<g$,
+        存在 $N\in\N$ 使 $a_n\ge M$ 对所有 $n\ge N$ 成立.
+\end{enumerate}
+
+\begin{center}
+\fbox{\begin{minipage}{0.93\linewidth}
+\entry{Thm. 2.4.2.}
+设 $(a_n)_{n=1}^{\infty}\subseteq\R_{>0}$, 则
+\[
+  \liminf_{n\to\infty}\frac{a_{n+1}}{a_n}
+  \ \le\ \liminf_{n\to\infty}\sqrt[n]{a_n}
+  \ \le\ \limsup_{n\to\infty}\sqrt[n]{a_n}
+  \ \le\ \limsup_{n\to\infty}\frac{a_{n+1}}{a_n}.
+\]
+特别的, 若 $a_{n+1}/a_n\to g\in[0,+\infty]$, 则 $\sqrt[n]{a_n}\to g$.
+\end{minipage}}
+\end{center}
+
+\entry{Example 2.4.5.}
+\begin{enumerate}[label=\arabic*.,itemsep=2pt]
+  \item 若 $a_n:=\dfrac{2+(-1)^{n}}{2^{n}}$, 则 $\sqrt[n]{a_n}\to\dfrac{1}{2}$,
+        但 $\Bigl(\dfrac{a_{n+1}}{a_n}\Bigr)$ 发散.
+
+  \item $\lim\limits_{n\to\infty}\dfrac{n}{\sqrt[n]{n!}}=e$.
+        Indeed, 取 $a_n:=\dfrac{n^{n}}{n!}$, 则
+        $\dfrac{a_{n+1}}{a_n}=\Bigl(1+\dfrac{1}{n}\Bigr)^{n}\to e$.
+\end{enumerate}
 
 \end{document}
