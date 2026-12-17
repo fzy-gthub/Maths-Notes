@@ -1128,6 +1128,7 @@ $n!\,e-n!\,S_n=\dfrac{t_n}{n}$. 左侧为整数, 右侧在 $(0,1)$ 之间, 矛�
         $\dfrac{a_{n+1}}{a_n}=\Bigl(1+\dfrac{1}{n}\Bigr)^{n}\to e$.
 \end{enumerate}
 
+\newpage
 % =====================================================================
 
 \vspace{1.2em}
@@ -1140,28 +1141,28 @@ $n!\,e-n!\,S_n=\dfrac{t_n}{n}$. 左侧为整数, 右侧在 $(0,1)$ 之间, 矛�
 \section*{3.1.\quad Metric Spaces}
 
 \entry{Def. 3.1.1.}
-{\color{red} 度量空间}是一个 pair $(X,\rho)$. 这里 $X$ 是一个集合,
-$\rho\colon X\times X\to\R_{+}$ 是一个映射满足:
+{\color{red} 度量空间}是一个 pair $(X,\varrho)$. 这里 $X$ 是一个集合,
+$\varrho\colon X\times X\to\R_{+}$ 是一个映射满足:
 \begin{itemize}
   \item[(a)] ({\color{red} 明确性 definiteness})
-        $\forall x,y\in X:\ (\rho(x,y)=0\iff x=y)$.
+        $\forall x,y\in X:\ (\varrho(x,y)=0\iff x=y)$.
 
   \item[(b)] ({\color{red} 对称性 symmetry})
-        $\forall x,y\in X:\ \rho(x,y)=\rho(y,x)$.
+        $\forall x,y\in X:\ \varrho(x,y)=\varrho(y,x)$.
 
   \item[(c)] ({\color{red} 三角不等式 triangle inequality})
-        $\forall x,y,z\in X:\ \rho(x,z)\le\rho(x,y)+\rho(y,z)$.
+        $\forall x,y,z\in X:\ \varrho(x,z)\le\varrho(x,y)+\varrho(y,z)$.
 \end{itemize}
-映射 $\rho$ 被称为度量（距离）. 若不会引起歧义, 我们将 $(X,\rho)$ 简记为 $X$.
+映射 $\varrho$ 被称为度量（距离）. 若不会引起歧义, 我们将 $(X,\varrho)$ 简记为 $X$.
 
 \entry{Obs. 3.1.2.}
 \begin{itemize}
-  \item[(a)] $(\R,\rho_{\R})$ 是一个度量空间, $\rho_{\R}(x,y):=|x-y|$.
+  \item[(a)] $(\R,\varrho_{\R})$ 是一个度量空间, $\varrho_{\R}(x,y):=|x-y|$.
 
   \item[(b)] 每个集合都可以通过{\color{red} 离散度量 (discrete metric)}
         变成一个度量空间. 离散度量
         \[
-          \rho_{d}(x,y):=
+          \varrho_{d}(x,y):=
           \begin{cases}
             0, & x=y,\\
             1, & x\ne y.
@@ -1170,13 +1171,13 @@ $\rho\colon X\times X\to\R_{+}$ 是一个映射满足:
 \end{itemize}
 
 \entry{Def. 3.1.3.}
-设 $(X,\rho)$ 是一度量空间. 对于 $a\in X$ 和 $r>0$, 定义:
+设 $(X,\varrho)$ 是一度量空间. 对于 $a\in X$ 和 $r>0$, 定义:
 \begin{itemize}
   \item {\color{red} 开球 (open ball)}
-        $B_{\rho}(a,r)=B(a,r):=\{x\in X:\ \rho(a,x)<r\}$.
+        $B_{\varrho}(a,r)=B(a,r):=\{x\in X:\ \varrho(a,x)<r\}$.
 
   \item {\color{red} 闭球 (closed ball)}
-        $\overline{B}_{\rho}(a,r)=\overline{B}(a,r):=\{x\in X:\ \rho(a,x)\le r\}$.
+        $\overline{B}_{\varrho}(a,r)=\overline{B}(a,r):=\{x\in X:\ \varrho(a,x)\le r\}$.
 \end{itemize}
 
 \entry{Def. 3.1.4.}
@@ -1184,24 +1185,24 @@ $\rho\colon X\times X\to\R_{+}$ 是一个映射满足:
 如果对任意开球 $B(a,\varepsilon)$ 都存在 $N\in\N$ 使得
 $a_n\in B(a,\varepsilon)$ for $n\ge N$.
 
-我们记作: $\lim\limits_{n\to\infty}a_n=a$ 或 $a_n\xrightarrow{\rho}a$ 或 $a_n\to a$.
+我们记作: $\lim\limits_{n\to\infty}a_n=a$ 或 $a_n\xrightarrow{\varrho}a$ 或 $a_n\to a$.
 
 一个数列是{\color{red} 柯西数列}:
-$\forall\varepsilon>0\ \exists N\in\N\ \forall n,m\ge N:\ \rho(x_n,x_m)\le\varepsilon$.
+$\forall\varepsilon>0\ \exists N\in\N\ \forall n,m\ge N:\ \varrho(x_n,x_m)\le\varepsilon$.
 
 \begin{center}
 \fbox{\begin{minipage}{0.93\linewidth}
-$(X,\rho)$ 是一个{\color{red} 完备的空间}若每个柯西数列都收敛.
+$(X,\varrho)$ 是一个{\color{red} 完备的空间}若每个柯西数列都收敛.
 \end{minipage}}
 \end{center}
 
 \entry{Obs. 3.1.5.}
 \begin{itemize}
-  \item[(a)] $x_n\to a\iff\rho(x_n,a)\to 0$.
+  \item[(a)] $x_n\to a\iff\varrho(x_n,a)\to 0$.
 
   \item[(b)] 一个数列至多只有一个极限.
 
-  \item[(c)] $|\rho(a,b)-\rho(a',b')|\le\rho(a,a')+\rho(b,b')$, $a,a',b,b'\in X$.
+  \item[(c)] $|\varrho(a,b)-\varrho(a',b')|\le\varrho(a,a')+\varrho(b,b')$, $a,a',b,b'\in X$.
 
   \item[(d)] 每个柯西数列都有界.
 
@@ -1209,11 +1210,11 @@ $(X,\rho)$ 是一个{\color{red} 完备的空间}若每个柯西数列都收敛.
 
   \item[(f)] 若一个柯西数列有一个收敛子列, 那么整个数列收敛.
 
-  \item[(g)] $(\R,\rho_{\R})$ 是一个完备的空间.
+  \item[(g)] $(\R,\varrho_{\R})$ 是一个完备的空间.
 
   \item[(h)] 对于 $(a_n)_{n=1}^{\infty}\subseteq\Rbar$ 和 $a\in\Rbar$, 我们有
         \[
-          a_n\xrightarrow{\rho_{\R}}a\iff
+          a_n\xrightarrow{\varrho_{\R}}a\iff
           \begin{cases}
             a_n\to a, & a\in\R,\\
             a_n\to\pm\infty, & a=\pm\infty.
@@ -1222,8 +1223,8 @@ $(X,\rho)$ 是一个{\color{red} 完备的空间}若每个柯西数列都收敛.
 \end{itemize}
 
 \entry{Def. 3.1.6.}
-设 $(X,\rho)$ 是一个度量空间. 任意一个集合 $Y\subseteq X$ 在
-{\color{red} induced metric} $\rho|_{Y\times Y}$ 下构成一个度量空间.
+设 $(X,\varrho)$ 是一个度量空间. 任意一个集合 $Y\subseteq X$ 在
+{\color{red} induced metric} $\varrho|_{Y\times Y}$ 下构成一个度量空间.
 
 我们称子集 $Y\subseteq X$ 在 $X$ 中{\color{red} 稠密 (dense)}, 如果任意
 $x\in X$ 和 $\varepsilon>0$, $B(x,\varepsilon)\cap Y\ne\varnothing$.
