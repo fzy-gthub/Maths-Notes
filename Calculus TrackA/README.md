@@ -1,4 +1,4 @@
-# Calculus Track A 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1）
+# Calculus Track A 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1）
 
 > 本资料依据 Weronika Czerniawska 在 Westlake University 2026 秋季学期
 > Calculus Track A 的上课讲义，由 omoAlexomo 整理，版权所有.
@@ -20,19 +20,20 @@
 | 2.3 | 数 e The number e |
 | 2.4 | 上极限与下极限 Limsup 和 Liminf |
 | 3.1 | 度量空间 Metric Spaces |
+| 4.1 | 连续函数 Continuous functions |
 
 ## 文件
 
-- `微积分笔记合集_1.6-3.1.tex` — LaTeX 源码
-- `微积分笔记合集_1.6-3.1.pdf` — 编译好的成品（18 页，含版权声明与全篇水印）
+- `微积分笔记合集_1.6-4.1.tex` — LaTeX 源码
+- `微积分笔记合集_1.6-4.1.pdf` — 编译好的成品（20 页，含版权声明与全篇水印）
 
 ## 编译
 
 需要 **XeLaTeX**（含 `ctex` 宏包与 TikZ）：
 
 ```powershell
-xelatex 微积分笔记合集_1.6-3.1.tex
-xelatex 微积分笔记合集_1.6-3.1.tex
+xelatex 微积分笔记合集_1.6-4.1.tex
+xelatex 微积分笔记合集_1.6-4.1.tex
 ```
 
 源码第一行是 `% !TeX program = xelatex`，TeXworks 等编辑器会自动切到 XeLaTeX；

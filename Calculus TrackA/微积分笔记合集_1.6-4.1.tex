@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1）
+% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1）
 % 由手写笔记 PDF 忠实转录；数学内容与编号均沿用原稿，仅做排版规范化。
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 
@@ -72,7 +72,8 @@
   {\Large\bfseries 微积分 TrackA \; 笔记整理}\\[2pt]
   {\large 第 1 章：预备知识（1.6 -- 1.13）}\\[2pt]
   {\large 第 2 章：2.1 数列, 2.2 根与幂, 2.3 数 e, 2.4 Limsup 和 Liminf}\\[2pt]
-  {\large 第 3 章：3.1 Metric Spaces}
+  {\large 第 3 章：3.1 Metric Spaces}\\[2pt]
+  {\large 第 4 章：4.1 Continuous functions}
 \end{center}
 \vspace{0.6em}
 
@@ -1236,6 +1237,129 @@ $x\in X$ 和 $\varepsilon>0$, $B(x,\varepsilon)\cap Y\ne\varnothing$.
         都是 $(a_n)_{n=1}^{\infty}\subseteq Y$ 的极限.
 
   \item[(b)] $\Q$ 在 $\R$ 中稠密.
+\end{itemize}
+
+\newpage
+% =====================================================================
+
+\vspace{1.2em}
+\begin{center}
+  {\Huge\bfseries Chapter 4}\\[8pt]
+  {\Large\bfseries Continuity}
+\end{center}
+\vspace{1.0em}
+
+\section*{4.1.\quad Continuous functions}
+
+\entry{Def. 4.1.1.}
+设 $(X,\varrho_X)$, $(Y,\varrho_Y)$ 是度量空间, $f\colon X\to Y$, $a\in X$.
+我们说 $f$ 在 $a$ 处{\color{red} 连续}, 如果:
+\[
+  \forall\varepsilon>0\ \exists\delta>0:\
+  f\bigl(B(a,\delta)\bigr)\subseteq B\bigl(f(a),\varepsilon\bigr).
+\]
+这便是连续性的{\color{red} 柯西定义}. 我们记作 $f\in C(X,Y;a)$.
+这不是标准定义, 只是我们引入的一个记号.
+
+$f\colon X\to Y$ is {\color{red} continuous} 如果它在各点连续.
+于是我们记作 $f\in C(X,Y)$.
+
+进一步的 $C(X):=C(X,\R)$.
+
+$f$ is {\color{red} uniformly cts} 如果
+\[
+  \forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in X:\
+  \varrho_X(x,y)<\delta\Rightarrow\varrho_Y\bigl(f(x),f(y)\bigr)<\varepsilon.
+\]
+$f$ 满足 {\color{red} Lipschitz condition} 如果存在常数 $M>0$ 使得
+\[
+  \varrho_Y\bigl(f(x),f(y)\bigr)\le M\varrho_X(x,y),\qquad x,y\in X.
+\]
+一个 bijection $f\colon X\to Y$ 是 {\color{red} homeomorphism (同胚)}
+如果 $f\in C(X,Y)$ 且 $f^{-1}\in C(Y,X)$.
+
+\entry{Obs. 4.1.2.}
+\begin{itemize}
+  \item[(a)] 每一个 uniformly cts 的 map 是 cts 的.
+
+  \item[(b)] 每一个满足 Lipschitz 条件的 map 都是 uniformly cts 的.
+\end{itemize}
+
+\entry{Exercise 4.1.3}
+\begin{itemize}
+  \item[(a)] 找一个 cts 的 map 但不是 uniformly cts 的.
+
+        \emph{solution:} $f\colon\R\to\R$, $f(x)=x^{2}$. Choose
+        $x_n=n$, $y_n=n+\dfrac{1}{n}$.
+        \[
+          |y_n-x_n|=\frac{1}{n}\to 0,\qquad
+          |y_n^{2}-x_n^{2}|=2+\frac{1}{n^{2}}\to 2.
+        \]
+
+  \item[(b)] 找一个连续双射 $f\colon X\to Y$ 使得 $f^{-1}$ 不连续.
+
+        \emph{solution:} $f\colon[0,2\pi)\to S^{1}$,
+        $f(x)=(\cos x,\sin x)$,
+        $S^{1}=\{(x,y)\in\R^{2}:\ x^{2}+y^{2}=1\}$.
+\end{itemize}
+
+\entry{Thm. 4.1.4.}
+设 $f\colon X\to Y$, $a\in X$. TFCAE:
+\begin{itemize}
+  \item[(i)] $f\in C(X,Y;a)$.
+
+  \item[(ii)] 对于每一个数列 $x_n\to a$ 有 $f(x_n)\to f(a)$;
+        这是所谓的连续性的{\color{red} Heine 定义}.
+\end{itemize}
+\proofhead
+(i)$\Rightarrow$(ii): Assume $f$ is cts at $a$ and let $x_n\to a$.
+
+对于给定的 $\varepsilon$, 存在 $\delta>0$, 使得
+$f(B(a,\delta))\subseteq B(f(a),\varepsilon)$.
+
+因为 $x_n\to a$, 存在 $N\in\N$ 使得 $x_n\in B(a,\delta)$ 对任意 $n\ge N$.
+因此, $\varrho_Y(f(x_n),f(a))<\varepsilon$ for every $n\ge N$.
+
+故 $f(x_n)\to f(a)$. \hfill$\square$
+
+(ii)$\Rightarrow$(i): Assume (ii) holds but $f$ is not cts at $a$.
+否定连续性的定义, $\exists\varepsilon_0>0$ s.t.\ $\forall\delta>0$,
+$\exists x\in X$: $\varrho_X(x,a)<\delta$ and
+$\varrho_Y(f(x),f(a))\ge\varepsilon_0$.
+
+取 $\delta=\dfrac{1}{n}$, $\varrho_X(x_n,a)<\dfrac{1}{n}$, so $x_n\to a$.
+但 $\varrho_Y(f(x_n),f(a))\ge\varepsilon_0$ for every $n\ge 1$,
+so $f(x_n)\to f(a)$ 与 (ii) 矛盾. 故 $f$ 在 $a$ 处连续.
+
+\entry{Thm. 4.1.5.}
+连续映射的复合 Composition of cts maps.
+
+若 $f\in C(X,Y;a)$, $g\in C(Y,Z;f(a))$, 则 $g\circ f\in C(X,Z;a)$.
+
+\entry{Thm. 4.1.6.}
+设 $f\colon X\to Y$. TFCAE:
+\begin{itemize}
+  \item[(i)] $f\in C(X,Y)$.
+
+  \item[(ii)] 对于每一个 $a\in X$ 和任意数列 $x_n\to a$, 有 $f(x_n)\to f(a)$.
+\end{itemize}
+
+\entry{Thm. 4.1.7.}
+设 $f\in C(X,Y)$, $g\in C(Y,Z)$, 则 $g\circ f\in C(X,Z)$.
+
+\entry{Thm. 4.1.8.}
+\begin{itemize}
+  \item[(a)] 如果 $f,g\in C(X,\R;a)$ 且 $f+g$ 在 $x\in X$ 上有定义, 则
+        $f+g\in C(X,\R;a)$.
+
+  \item[(b)] 如果 $f,g\in C(X,\R;a)$ 且 $f\cdot g$ 在 $x\in X$ 上有定义, 则
+        $f\cdot g\in C(X,\R;a)$.
+
+  \item[(c)] 如果 $f,g\in C(X,\R;a)$ 且 $f/g$ 在 $x\in X$ 上有定义, 则
+        $f/g\in C(X,\R;a)$.
+
+  \item[(d)] 如果 $f\colon X\to\R$ 且 $g\colon X\to\R_{>0}$ 在 $a$ 连续, 则
+        $g^{f}\in C(X,\R;a)$.
 \end{itemize}
 
 \end{document}
