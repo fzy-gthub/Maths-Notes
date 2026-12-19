@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1）
+% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1, 4.2）
 % 由手写笔记 PDF 忠实转录；数学内容与编号均沿用原稿，仅做排版规范化。
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 
@@ -73,7 +73,7 @@
   {\large 第 1 章：预备知识（1.6 -- 1.13）}\\[2pt]
   {\large 第 2 章：2.1 数列, 2.2 根与幂, 2.3 数 e, 2.4 Limsup 和 Liminf}\\[2pt]
   {\large 第 3 章：3.1 Metric Spaces}\\[2pt]
-  {\large 第 4 章：4.1 Continuous functions}
+  {\large 第 4 章：4.1 Continuous functions, 4.2 Limit at a point}
 \end{center}
 \vspace{0.6em}
 
@@ -1360,6 +1360,86 @@ so $f(x_n)\not\to f(a)$ 与 (ii) 矛盾. 故 $f$ 在 $a$ 处连续.
 
   \item[(d)] 如果 $f\colon X\to\R$ 且 $g\colon X\to\R_{>0}$ 在 $a$ 连续, 则
         $g^{f}\in C(X,\R;a)$.
+\end{itemize}
+
+\section*{4.2.\quad Limit at a point}
+
+\entry{Def. 4.2.1.}
+设 $f\colon X\to Y$ 是一个映射, 设 $a\in X$ 满足
+$B(a,\varepsilon)\subseteq X$ for some $\varepsilon>0$. 同时, 设 $b\in Y$.
+
+我们称若 $f$ 在 $a$ 处有{\color{red} 极限} $b$, 则对于任意数列
+$(x_n)_{n=1}^{\infty}\subseteq X\setminus\{a\}$ with $x_n\to a$ 有
+$f(x_n)\to b$. 记作 $\lim\limits_{x\to a}f(x)=b$.
+
+\entry{Obs. 4.2.2.}
+\begin{itemize}
+  \item[(a)] $\lim\limits_{x\to a}f(x)=b\iff
+        \tilde{f}\in C(A\cup\{a\},Y;a)$ where
+        \[
+          \tilde{f}(x):=
+          \begin{cases}
+            f(x), & x\in A\setminus\{a\},\\
+            b, & x=a.
+          \end{cases}
+        \]
+
+  \item[(b)] 对于 $f\colon X\to Y$ 和 $a\in X$, 有
+        $f\in C(X,Y;a)\iff\lim\limits_{x\to a}f(x)=f(a)$.
+\end{itemize}
+
+\entry{Thm. 4.2.3.}
+若 $\lim\limits_{x\to a}f(x)=b$ 和 $g\in C(Y,Z;b)$, 则
+$\lim\limits_{x\to a}g\circ f(x)=g(b)$.
+
+\entry{Def. 4.2.4.}
+若 $X=\R$, $A:=B(a,\varepsilon)\cap(-\infty,a)$ for some $\varepsilon>0$,
+设 $f\colon A\to Y$, 则 $\lim\limits_{x\to a}f(x)$ (在 $A$ 中) 被称为
+{\color{red} 左极限 left-hand limit}. 记作 $\lim\limits_{x\to a^-}f(x)$.
+{\color{red} 右极限 right-hand limit} $\lim\limits_{x\to a^+}f(x)$ 相似,
+when $A:=B(a,\varepsilon)\cap(a,+\infty)$.
+
+等价地, $\lim\limits_{x\to c^+}f(x)=L$ 意味着: For every $\varepsilon>0$,
+there exists $\delta>0$ such that $0<x-c<\delta\Rightarrow
+|f(x)-L|<\varepsilon$ for all $x\in\operatorname{Dom}f$.
+
+Equivalently, $c<x<c+\delta\Rightarrow|f(x)-L|<\varepsilon$.
+
+$\lim\limits_{x\to c^-}f(x)=L$ 同理: for every $\varepsilon>0$, there exists
+$\delta>0$ such that $0<c-x<\delta\Rightarrow
+|f(x)-L|<\varepsilon$ for all $x\in\operatorname{Dom}f$.
+
+Equivalently, $c-\delta<x<c\Rightarrow|f(x)-L|<\varepsilon$.
+
+\entry{Example. 4.2.5.}
+\begin{itemize}
+  \item[(a)] 任意一个多项式 $p\colon\K\to\K$,
+        $p(z):=a_0+\cdots+a_nz^{n}$, where $n\in\N_0$,
+        $a_0,\cdots,a_n\in\K$ 是连续的.
+
+  \item[(b)] 任意多项式 $p,q\colon\K\to\K$, $q\ne 0$, 有理函数 $p/q$ 在
+        $\K\setminus q^{-1}(0)$ 上连续.
+
+  \item[(c)] 符号函数 signum (sign) function
+        $\operatorname{sgn}\colon\R\to\{-1,0,1\}$.
+        \[
+          \operatorname{sgn}(x):=
+          \begin{cases}
+            1, & x>0,\\
+            0, & x=0,\\
+            -1, & x<0.
+          \end{cases}
+        \]
+        sgn 在除零之外的任意一点连续.
+
+  \item[(d)] 狄利克雷函数 Dirichlet function
+        $d:=\chi_{\Q,\R}$ 在任何一点都不连续.
+
+  \item[(e)] 我们以一种唯一的方式定义了映射 $x\mapsto a^{x}$ ($a>0$),
+        使它具有连续性.
+
+  \item[(f)] modulus function $\K\ni z\mapsto|z|\in\R_{+}$ 满足
+        Lipschitz 条件. ($M=1$).
 \end{itemize}
 
 \end{document}
