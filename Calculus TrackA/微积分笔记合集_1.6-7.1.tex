@@ -1694,7 +1694,7 @@ A series is {\color{red} real} 如果它的所有项都是实数.
         \[
           \sum_{n=0}^{\infty}q^n=\frac{1}{1-q}\quad (|q|<1)
         \]
-        且在 $|q|>1$ 时发散. 我们默认 $q^0=1$ (包括 $q=0$ 时).
+        且在 $|q|\ge 1$ 时发散. 我们默认 $q^0=1$ (包括 $q=0$ 时).
         其 partial sums 为 $\bigl(1-q^{N+1}\bigr)/(1-q)$ for $q\ne 1$,
         and $N+1$ for $q=1$.
 
@@ -1780,7 +1780,7 @@ If the inequality holds for every $n$, then
   \le\sum_{n=0}^{\infty}|a_n|
   \le\sum_{n=0}^{\infty}b_n.
 \]
-反之, 若最终 $0\le b_n<a_n$ 且 $\sum b_n=+\infty$, 则 $\sum a_n=+\infty$.
+反之, 若最终 $0\le b_n\le a_n$ 且 $\sum b_n=+\infty$, 则 $\sum a_n=+\infty$.
 
 \entry{Corollary 7.1.10.（{\color{red} Limit Comparison}）}
 Let $b_n>0$ eventually.
