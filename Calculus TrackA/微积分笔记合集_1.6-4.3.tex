@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1, 4.2）
+% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1, 4.2, 4.3）
 % 由手写笔记 PDF 忠实转录；数学内容与编号均沿用原稿，仅做排版规范化。
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 
@@ -73,7 +73,7 @@
   {\large 第 1 章：预备知识（1.6 -- 1.13）}\\[2pt]
   {\large 第 2 章：2.1 数列, 2.2 根与幂, 2.3 数 e, 2.4 Limsup 和 Liminf}\\[2pt]
   {\large 第 3 章：3.1 Metric Spaces}\\[2pt]
-  {\large 第 4 章：4.1 Continuous functions, 4.2 Limit at a point}
+  {\large 第 4 章：4.1 Continuous functions, 4.2 Limit at a point, 4.3 Properties of cts functions}
 \end{center}
 \vspace{0.6em}
 
@@ -1441,5 +1441,222 @@ Equivalently, $c-\delta<x<c\Rightarrow|f(x)-L|<\varepsilon$.
   \item[(f)] modulus function $\K\ni z\mapsto|z|\in\R_{+}$ 满足
         Lipschitz 条件. ($M=1$).
 \end{itemize}
+
+\section*{4.3.\quad Properties of cts functions}
+
+\entry{Def. 4.3.1.}
+定义一个度量空间 $(X,\varrho_X)$ 是 {\color{red} compact} 如果对于任何
+一个数列 $(x_n)_{n=1}^{\infty}\subseteq X$ 都存在 $x_0\in X$ 和子列
+$(x_{n_k})_{k=1}^{\infty}$ such that $x_{n_k}\to x_0$.
+
+\entry{Example 4.3.2.}
+根据 {\color{red} B-W theorem}, 任意一个 closed interval $[a,b]\subseteq\R$,
+$a,b\in\R$ 是 compact.
+
+\entry{Thm. 4.3.3.}
+设 $X$ 是一个 compact space, $f\colon X\to Y$ 是一个连续的映射, 则 $f(X)$ 是
+compact space (with the metric induced from $Y$).
+\proofhead
+设 $(y_n)_{n=1}^{\infty}\subseteq f(X)$, $y_n=f(x_n)$, $n\in\N$.
+因为 $X$ 是 compact, 存在子列 $(x_{n_k})_{k=1}^{\infty}$ 和 $x_0\in X$
+such that $x_{n_k}\to x_0$. 根据 $f$ 的连续性, 我们仍有
+$y_{n_k}=f(x_{n_k})\to f(x_0)$.
+
+\entry{Obs. 4.3.4.}
+Let $K\subseteq\R$ 为非空紧致集, 则 $\inf K,\ \sup K\in K$.
+
+\entry{Thm. 4.3.5.}
+{\color{red} Weierstrass extreme value theorem}
+设 $I$ 为非空闭区间, $f\colon I\to\R$ 为连续映射, 则存在 $x_{\pm}\in X$
+满足 $f(x_+)=\sup f(X)$, $f(x_-)=\inf f(X)$.
+
+\entry{Thm. 4.3.6.}
+设 $X$ 为一 compact set, $f\colon X\to Y$ 为连续映射, 则 $f$ uniformly cts.
+\proofhead
+假设 $f$ 不是 uniformly cts 的, 则存在 $\varepsilon_0>0$ 和
+$a_n,b_n\in X$ such that $\varrho_X(a_n,b_n)\le\dfrac{1}{n}$ 的同时
+$\varrho_Y(f(a_n),f(b_n))\ge\varepsilon_0$.
+
+利用 $X$ 的紧致性, 可以找到 $a\in X$ 和子列 $a_{n_k}\to a$.
+因为 $\lim\limits_{n\to\infty}\varrho_X(a_n,b_n)=0$, 我们得到 $b_{n_k}\to a$.
+但根据 $f$ 的连续性,
+\[
+  \varrho_Y(f(a),f(a))
+  =\lim_{n\to\infty}\varrho_Y\bigl(f(a_{n_k}),f(b_{n_k})\bigr)
+  \ge\varepsilon_0.
+\]
+矛盾!
+
+\entry{Thm. 4.3.7.}
+设 $X$ 为 compact space, $f\colon X\to Y$ 为连续双射, 则 $f^{-1}$ cts,
+i.e.\ $f$ homeomorphism.
+\proofhead
+令 $y_n\to y_0$, $x_n:=f^{-1}(y_n)$, $x_0:=f^{-1}(y_0)$.
+我们想要证明 $x_n\to x_0$.
+
+假设 $x_n\not\to x_0$, 这意味着存在 $\varepsilon_0>0$ 和子列
+$(x_{n_k})_{k=1}^{\infty}$ such that
+$\varrho_X(x_{n_k},x_0)\ge\varepsilon_0$, $k\in\N$.
+
+根据 $X$ 的紧致性, 不妨设 $x_{n_k}\to x^*$, 则
+$\varrho_X(x^*,x_0)\ge\varepsilon_0$. 同时,
+$y_{n_k}=f(x_{n_k})\to f(x^*)$. whence $f(x^*)=y_0=f(x_0)$
+--- Contradiction.
+
+\entry{Thm. 4.3.8.}
+区间 $I\subseteq\R$, $f\colon I\to\R$ 为连续映射, 则 $f(I)$ 也为区间.
+
+\entry{Def. 4.3.9.} {\color{red} Darboux Property}.
+
+设 $I$ 为一区间, $f\colon I\to\R$. $f$ 有 Darboux Property if
+对任意的 $\alpha=f(a)$, $\beta=f(b)$, $\alpha<\beta$ 和对同一个
+$\gamma\in(\alpha,\beta)$, 都存在 $c\in I$ 满足 $f(c)=\gamma$.
+换言之, $f$ 可以取到中间所有值.
+
+\entry{Thm. 4.3.10.}
+设 $I$ 为一区间, $f\colon I\to\R$ 为连续映射, 则 $f$ 有 Darboux Property.
+\proofhead
+根据 Thm. 4.3.8., $f(I)$ 也是区间.
+
+\begin{center}
+\fbox{\begin{minipage}{0.93\linewidth}
+\entry{Obs. 4.3.11.} 存在不连续函数但有 Darboux Property.
+\end{minipage}}
+\end{center}
+
+\entry{Exercise 4.3.12.}
+Prove every real polynomial of odd degree has a zero.
+\proofhead
+Consider the limit of $p=a_nx^{n}+a_{n-1}x^{n-1}+\cdots+a_0$,
+when $x$ tends to $\pm\infty$.
+
+For $a_n>0$, $\lim\limits_{x\to+\infty}p=+\infty$,
+$\lim\limits_{x\to-\infty}p=-\infty$.
+
+For $a_n<0$, $\lim\limits_{x\to-\infty}p=+\infty$,
+$\lim\limits_{x\to+\infty}p=-\infty$.
+
+So there exist $M$ and $m$ such that $p(M)>0$ and $p(m)<0$.
+
+Since $p(m)<0<p(M)$, there exists
+$c\in(\min\{m,M\},\max\{m,M\})$ such that $p(c)=0$.
+
+That is every real poly of odd degree has a zero. \hfill$\square$
+
+\entry{Obs. 4.3.13.}
+设 $f\colon(a,b)\to\R$, $-\infty\le a<b\le+\infty$ 为 increasing function, 则
+\[
+  \lim_{x\to b^-}f(x)=\sup f\bigl((a,b)\bigr),\qquad
+  \lim_{x\to a^+}f(x)=\inf f\bigl((a,b)\bigr).
+\]
+
+\entry{Thm. 4.3.14.}
+设 $f\colon P\to\R$, $P\subseteq\R$ 是一个区间, $f$ 是 monotone function, 则:
+\begin{itemize}
+  \item[(a)] $f$ 在至多可数个点处不连续.
+
+  \item[(b)] 若 $f$ 不连续, $f(P)$ 就不是区间.
+\end{itemize}
+
+\entry{Thm. 4.3.15.}
+设 $f\colon P\to\R$, where $P\subseteq\R$ 为区间, $f$ 是 cts injection, 则
+\begin{itemize}
+  \item[(a)] $f$ is strictly monotone.
+
+  \item[(b)] The inverse function $f^{-1}\colon f(P)\to P$ is cts.
+\end{itemize}
+\proofhead
+(a) 要说明 $f$ 在 $P$ 上 strictly monotone, 只需说明在任意
+$[a,b]\subseteq P$, $a<b$, $f|_{[a,b]}$ 是 strictly monotone 的.
+
+固定 $a,b$ 后, 不妨设 $f(a)<f(b)$. 根据 Weierstrass Theorem, 存在
+$c_-,c_+\in[a,b]$ 满足 $f(c_-)=\min f([a,b])$,
+$f(c_+)=\max f([a,b])$. 我们需说明 $c_-=a$ 且 $c_+=b$.
+
+假设 $a<c_-$, 则 $f(c_-)<f(a)<f(b)$. Darboux Property 给出存在
+$c\in(c_-,b)$ 满足 $f(c)=f(a)$, 与 strictly monotone 矛盾.
+
+此外还需说明对于 $a\le x<y\le b$, 假设 $f(x)>f(y)$, 则
+$f(a)<f(y)<f(x)<f(b)$. By the Darboux property,
+$\exists c\in[a,x]:\ f(c)=f(y)$, 与 strictly monotone 矛盾.
+
+综上, $f$ is strictly monotone. \hfill$\square$
+
+(b) Obviously $f^{-1}\colon f(P)\to P$ is strictly monotone and $f(P)$ is an
+interval. Since $f^{-1}(f(P))=P$ is an interval, by Thm. 4.3.14(b)
+``$f$ 不连续, $f(P)$ 就不是区间'', $f^{-1}$ 连续.
+
+\entry{Thm. 4.3.16.}
+For every $a\in(1,+\infty)$ (resp. $a\in(0,1)$), the exponential function
+$\R\ni x\mapsto a^{x}\in\R_{>0}$ is bijective and strictly increasing
+(resp. decreasing).
+
+特别地, it is a homeomorphism. ``$f$ bijection, $f\in C(X,Y)$,
+$f^{-1}\in C(Y,X)$.'' Its inverse function is logarithmic function
+$\R_{>0}\ni x\mapsto\log_a x\in\R$.
+
+记作: $\exp x=e^{x}$;\quad $\ln x=\log_e x$.
+
+\entry{Exercise 4.3.17.} Logarithmic Function.
+\begin{itemize}
+  \item[(a)] $\log_a(x_1x_2)=\log_a x_1+\log_a x_2$, $x_1,x_2>0$.
+
+  \item[(b)] $\log_a(b^{x})=x\log_a b$, $b>0$, $x\in\R$.
+
+  \item[(c)] $a^{x}=\exp(x\ln a)$, $x\in\R$.
+
+  \item[(d)] $\log_a x=\dfrac{\log_b x}{\log_b a}$, $b>0$, $b\ne 1$, $x>0$.
+
+  \item[(e)] $\lim\limits_{h\to 0}\dfrac{e^{h}-1}{h}=1$.
+\end{itemize}
+
+Indeed, since $\dfrac{e^{-h}-1}{-h}=e^{-h}\dfrac{e^{h}-1}{h}$,
+it suffices to consider the right-hand limit.
+
+Substituting $h=\ln(1+t)$, we get
+\[
+  \lim_{h\to 0^+}\frac{e^{h}-1}{h}
+  =\lim_{t\to 0^+}\frac{e^{\ln(1+t)}-1}{\ln(1+t)}
+  =\lim_{t\to 0^+}\frac{t}{\ln(1+t)}
+  =\lim_{t\to 0^+}\frac{1}{\ln(1+t)^{1/t}}=1.
+\]
+
+\entry{Exercise 4.3.18.} Trigonometric Function.
+\begin{itemize}
+  \item[(a)] $\lim\limits_{h\to 0}\sin h=0$.
+
+  \item[(b)] Every trigonometric function is cts.
+
+  \item[(c)] $\sin\big|_{[-\pi/2,\pi/2]}\colon[-\pi/2,\pi/2]\to[-1,1]$
+        strictly increasing bijection, its inverse function is
+        $\arcsin\colon[-1,1]\to[-\pi/2,\pi/2]$.
+
+  \item[(d)] $\cos\big|_{[0,\pi]}\colon[0,\pi]\to[-1,1]$
+        strictly decreasing bijection, its inverse function is
+        $\arccos\colon[-1,1]\to[0,\pi]$.
+
+  \item[(e)] $\tan\big|_{(-\pi/2,\pi/2)}\colon(-\pi/2,\pi/2)\to\R$
+        strictly increasing bijection, its inverse function is
+        $\arctan\colon\R\to(-\pi/2,\pi/2)$.
+
+  \item[(f)] $\cot\big|_{(0,\pi)}\colon(0,\pi)\to\R$
+        strictly decreasing bijection, its inverse function is
+        $\operatorname{arccot}\colon\R\to(0,\pi)$.
+
+  \item[(g)] $\lim\limits_{h\to 0}\dfrac{\sin h}{h}<1$.
+
+        \hspace*{1.5em}Actually, we have $\cos h<\dfrac{\sin h}{h}<1$.
+\end{itemize}
+
+\entry{Exercise 4.3.19.} Hyperbolic functions
+
+Define hyperbolic cosine:
+$\R\ni x\overset{\cosh}{\longmapsto}\dfrac{e^{x}+e^{-x}}{2}\in\R_{>0}$.
+
+hyperbolic sine:
+$\R\ni x\overset{\sinh}{\longmapsto}\dfrac{e^{x}-e^{-x}}{2}\in\R$.
+
+hyperbolic tangent:
+$\tanh x=\sinh x/\cosh x$.
 
 \end{document}
