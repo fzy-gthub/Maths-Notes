@@ -1,4 +1,4 @@
-# Calculus Track A 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1, 4.2, 4.3）
+# Calculus Track A 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1, 4.2, 4.3, 7.1）
 
 > 本资料依据 Weronika Czerniawska 在 Westlake University 2026 秋季学期
 > Calculus Track A 的上课讲义，由 omoAlexomo 整理，版权所有.
@@ -23,19 +23,20 @@
 | 4.1 | 连续函数 Continuous functions |
 | 4.2 | 极限 Limit at a point |
 | 4.3 | 连续函数的性质 Properties of continuous functions |
+| 7.1 | 数项级数 Numerical Series |
 
 ## 文件
 
-- `微积分笔记合集_1.6-4.3.tex` — LaTeX 源码
-- `微积分笔记合集_1.6-4.3.pdf` — 编译好的成品（23 页，含版权声明与全篇水印）
+- `微积分笔记合集_1.6-7.1.tex` — LaTeX 源码
+- `微积分笔记合集_1.6-7.1.pdf` — 编译好的成品（28 页，含版权声明与全篇水印）
 
 ## 编译
 
 需要 **XeLaTeX**（含 `ctex` 宏包与 TikZ）：
 
 ```powershell
-xelatex 微积分笔记合集_1.6-4.3.tex
-xelatex 微积分笔记合集_1.6-4.3.tex
+xelatex 微积分笔记合集_1.6-7.1.tex
+xelatex 微积分笔记合集_1.6-7.1.tex
 ```
 
 源码第一行是 `% !TeX program = xelatex`，TeXworks 等编辑器会自动切到 XeLaTeX；

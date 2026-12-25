@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1, 4.2, 4.3）
+% 微积分 TrackA · 笔记整理（1.6 – 1.13, 2.1 – 2.4, 3.1, 4.1, 4.2, 4.3, 7.1）
 % 由手写笔记 PDF 忠实转录；数学内容与编号均沿用原稿，仅做排版规范化。
 \documentclass[UTF8,a4paper,11pt]{ctexart}
 
@@ -73,7 +73,8 @@
   {\large 第 1 章：预备知识（1.6 -- 1.13）}\\[2pt]
   {\large 第 2 章：2.1 数列, 2.2 根与幂, 2.3 数 e, 2.4 Limsup 和 Liminf}\\[2pt]
   {\large 第 3 章：3.1 Metric Spaces}\\[2pt]
-  {\large 第 4 章：4.1 Continuous functions, 4.2 Limit at a point, 4.3 Properties of cts functions}
+  {\large 第 4 章：4.1 Continuous functions, 4.2 Limit at a point, 4.3 Properties of cts functions}\\[2pt]
+  {\large 第 7 章：7.1 Numerical Series}
 \end{center}
 \vspace{0.6em}
 
@@ -1627,19 +1628,19 @@ Substituting $h=\ln(1+t)$, we get
 
   \item[(b)] Every trigonometric function is cts.
 
-  \item[(c)] $\sin\big|_{[-\pi/2,\pi/2]}\colon[-\pi/2,\pi/2]\to[-1,1]$
+  \item[(c)] $\sin\big|_{[-\pi/2,\pi/2]}\colon[-\pi/2,\pi/2]\to[-1,1]$\\
         strictly increasing bijection, its inverse function is
         $\arcsin\colon[-1,1]\to[-\pi/2,\pi/2]$.
 
-  \item[(d)] $\cos\big|_{[0,\pi]}\colon[0,\pi]\to[-1,1]$
+  \item[(d)] $\cos\big|_{[0,\pi]}\colon[0,\pi]\to[-1,1]$\\
         strictly decreasing bijection, its inverse function is
         $\arccos\colon[-1,1]\to[0,\pi]$.
 
-  \item[(e)] $\tan\big|_{(-\pi/2,\pi/2)}\colon(-\pi/2,\pi/2)\to\R$
+  \item[(e)] $\tan\big|_{(-\pi/2,\pi/2)}\colon(-\pi/2,\pi/2)\to\R$\\
         strictly increasing bijection, its inverse function is
         $\arctan\colon\R\to(-\pi/2,\pi/2)$.
 
-  \item[(f)] $\cot\big|_{(0,\pi)}\colon(0,\pi)\to\R$
+  \item[(f)] $\cot\big|_{(0,\pi)}\colon(0,\pi)\to\R$\\
         strictly decreasing bijection, its inverse function is
         $\operatorname{arccot}\colon\R\to(0,\pi)$.
 
@@ -1658,5 +1659,299 @@ $\R\ni x\overset{\sinh}{\longmapsto}\dfrac{e^{x}-e^{-x}}{2}\in\R$.
 
 hyperbolic tangent:
 $\tanh x=\sinh x/\cosh x$.
+
+\newpage
+% =====================================================================
+
+\vspace{1.2em}
+\begin{center}
+  {\Huge\bfseries Chapter 7}\\[8pt]
+  {\Large\bfseries Series}
+\end{center}
+\vspace{1.0em}
+
+\section*{7.1.\quad Numerical Series}
+
+\entry{Def. 7.1.1.}
+设 $(a_n)_{n\ge 0}$ 是一个复数列. Associated series 记作
+$\sum_{n=0}^{\infty}a_n$. 其 partial sums 是
+\[
+  S_N:=\sum_{n=0}^{N}a_n.
+\]
+该级数{\color{red} 收敛} if $S_N\to S\in\Cc$; 此时称 $a_n$ 的 sum 是 $S$,
+记作 $\sum_{n=0}^{\infty}a_n=S$. 否则称该级数{\color{red} 发散}.
+A series is {\color{red} real} 如果它的所有项都是实数.
+任何一个整数都可以作为级数的起始下标 (initial index).
+
+\entry{Obs. 7.1.2.}
+\begin{itemize}
+  \item[(a)] 添加, 删除或者改变有限项不会影响其敛散性, 但可能会影响其 sum.
+
+  \item[(b)] 级数 $\sum_{n=0}^{\infty}(-1)^n$ 发散: partial sums alternate
+        between 1 and 0.
+
+  \item[(c)] 等比级数满足
+        \[
+          \sum_{n=0}^{\infty}q^n=\frac{1}{1-q}\quad (|q|<1)
+        \]
+        且在 $|q|>1$ 时发散. 我们默认 $q^0=1$ (包括 $q=0$ 时).
+        其 partial sums 为 $\bigl(1-q^{N+1}\bigr)/(1-q)$ for $q\ne 1$,
+        and $N+1$ for $q=1$.
+
+  \item[(d)] $e=\sum_{n=0}^{\infty}1/n!$.
+
+  \item[(e)] 若 $a_n\ge 0$, 则其 partial sums 是 nondecreasing.
+        因此收敛性等价于 partial sums 的有界性, 或者说一些子序列的前缀和的有界性.
+        我们将收敛的情形记作 $\sum a_n<+\infty$, 将发散的情形记为
+        $\sum a_n=+\infty$.
+
+  \item[(f)] 若 $\sum a_n=A$ 且 $\sum b_n=B$, 则对于 $\lambda,\mu\in\Cc$,
+        \[
+          \sum_{n=0}^{\infty}(\lambda a_n+\mu b_n)=\lambda A+\mu B.
+        \]
+        This follows by applying the limit laws to finite partial sums.
+\end{itemize}
+
+\entry{Thm. 7.1.3.（{\color{red} Complex Geometric Series}）}
+Let $z\in\Cc$. The series $\sum_{n=0}^{\infty}z^n$ converges iff $|z|<1$.
+In that case,
+\[
+  \sum_{n=0}^{\infty}z^n=\frac{1}{1-z}.
+\]
+\proofhead
+Let $S_N=1+z+\cdots+z^N$. \hfill (1)
+
+$zS_N=z+\cdots+z^N+z^{N+1}$. \hfill (2)
+
+上式减去下式:
+\[
+  (1-z)S_N=1-z^{N+1}.
+\]
+If $|z|<1$, then $z\ne 1$ and $|z^{N+1}|=|z|^{N+1}\to 0$. Hence,
+\[
+  S_N=\frac{1-z^{N+1}}{1-z}\longrightarrow\frac{1}{1-z}.
+\]
+If $|z|\ge 1$ and $(S_N)$ converged, 其差分值应当趋于 $0$.
+But for every $N\ge 1$,
+\[
+  |S_N-S_{N-1}|=|z^N|=|z|^N\ge 1.
+\]
+Thus $(S_N)$ cannot converge, so the series diverges.
+
+\entry{Thm. 7.1.4.（{\color{red} 收敛的必要条件}）}
+若 $\sum a_n$ 收敛, 则 $a_n\to 0$.
+\proofhead
+对于 $n\ge 1$, $a_n=S_n-S_{n-1}\to S-S=0$.
+
+\entry{Example 7.1.5.（{\color{red} 调和级数}）}
+The converse is false: (7.1.4 充分性的反例)
+\[
+  \sum_{n=1}^{\infty}\frac{1}{n}=+\infty,\qquad \frac{1}{n}\to 0.
+\]
+
+\entry{Lemma 7.1.6.（{\color{red} $\Cc$ 的完备性}）}
+Every Cauchy sequence of complex numbers converges.
+\proofhead
+若 $z_n=x_n+iy_n$ 是 Cauchy sequence, 则 $(x_n)$ 和 $(y_n)$ 都是
+Cauchy sequence 因为 $|x_n-x_m|,\ |y_n-y_m|\le|z_n-z_m|$.
+Completeness of $\R$ gives $x_n\to x$, $y_n\to y$. Now
+$|z_n-(x+iy)|\le|x_n-x|+|y_n-y|\to 0$.
+
+\entry{Thm. 7.1.7.（{\color{red} Cauchy criterion for a series}）}
+A complex series $\sum a_n$ converges iff
+\[
+  \forall\varepsilon>0\ \exists N\ \forall m>n\ge N,\quad
+  \left|\sum_{k=n+1}^{m}a_k\right|<\varepsilon.
+\]
+
+\entry{Def. 7.1.8.}
+A series $\sum a_n$ is {\color{red} absolutely convergent} if
+$\sum|a_n|<+\infty$. It is {\color{red} conditionally convergent} if it
+converges but not absolutely convergent.
+
+\entry{Thm. 7.1.9.（{\color{red} Comparison Test}）}
+设 $|a_n|\le b_n$ for all sufficiently large $n$, where $b_n\ge 0$.
+If $\sum b_n<+\infty$, then $\sum a_n$ converges absolutely.
+特别地, absolutely convergence 蕴含着 convergence.
+
+If the inequality holds for every $n$, then
+\[
+  \left|\sum_{n=0}^{\infty}a_n\right|
+  \le\sum_{n=0}^{\infty}|a_n|
+  \le\sum_{n=0}^{\infty}b_n.
+\]
+反之, 若最终 $0\le b_n<a_n$ 且 $\sum b_n=+\infty$, 则 $\sum a_n=+\infty$.
+
+\entry{Corollary 7.1.10.（{\color{red} Limit Comparison}）}
+Let $b_n>0$ eventually.
+\begin{itemize}
+  \item[(a)] 若 $\sum b_n<+\infty$ and
+        $\limsup\limits_{n\to\infty}|a_n|/b_n<+\infty$, then $\sum a_n$
+        converges absolutely.
+
+  \item[(b)] 若 $a_n\ge 0$ eventually, $\sum b_n=+\infty$, and
+        $\liminf\limits_{n\to\infty}a_n/b_n>0$, then $\sum a_n=+\infty$.
+
+  \item[(c)] 若 $a_n,b_n>0$ eventually, and
+        $a_n/b_n\to\ell\in(0,+\infty)$, then the two series converge or
+        diverge together.
+\end{itemize}
+
+\entry{Corollary 7.1.11.（{\color{red} Nonnegative improper integrals as series}）}
+设 $f\colon[a,b)\to[0,+\infty)$ integrable on every $[a,\beta]$, where
+$a<\beta<b$. For one (and hence every) $\beta_n\to b$,
+\[
+  \int_a^b f<+\infty\iff
+  \sum_{n=1}^{\infty}\int_{\beta_{n-1}}^{\beta_n}f<+\infty.
+\]
+
+\entry{Example 7.1.12.}
+积分 $\displaystyle\int_0^{+\infty}\frac{|\sin x|}{x}\,dx$ 发散.
+通过调和级数用 comparison test 可知.
+\proofhead
+Step 1. Splitting the integral to several intervals.
+\[
+  \int_0^{+\infty}\frac{|\sin x|}{x}\,dx
+  =\sum_{n=0}^{\infty}\int_{n\pi}^{(n+1)\pi}\frac{|\sin x|}{x}\,dx.
+\]
+Step 2. Establishing a lower bound.
+
+For $x\in[n\pi,(n+1)\pi]$, $x\le(n+1)\pi$. Hence
+\[
+  \frac{|\sin x|}{x}\ge\frac{|\sin x|}{(n+1)\pi}.
+\]
+\[
+  \int_{n\pi}^{(n+1)\pi}\frac{|\sin x|}{x}\,dx
+  \ge\frac{1}{(n+1)\pi}\int_{n\pi}^{(n+1)\pi}|\sin x|\,dx
+  =\frac{2}{(n+1)\pi}.
+\]
+Step 3. By comparison test.
+\[
+  \int_0^{+\infty}\frac{|\sin x|}{x}\,dx
+  \ge\sum_{n=0}^{+\infty}\frac{2}{(n+1)\pi}
+  =\frac{2}{\pi}\sum_{n=1}^{\infty}\frac{1}{n}=+\infty.
+\]
+Hence $\displaystyle\int_0^{+\infty}\frac{|\sin x|}{x}\,dx=+\infty$.
+
+\entry{Thm. 7.1.13.（{\color{red} Cauchy's condensation test}）}
+若 $(a_n)_{n\ge 1}$ is nonegative and nonincreasing, then
+\[
+  \sum_{n=1}^{\infty}a_n<+\infty
+  \iff
+  \sum_{j=0}^{\infty}2^j a_{2^j}<+\infty.
+\]
+\proofhead
+For every $j\ge 0$,
+\[
+  2^j a_{2^{j+1}}
+  \le\sum_{n=2^j}^{2^{j+1}-1}a_n
+  \le 2^j a_{2^j}.
+\]
+Sum these inequalities over $j$. 下界的求和为
+$\frac{1}{2}\Bigl(\sum_{j=0}^{\infty}2^j a_{2^j}-a_1\Bigr)$.
+上界为 Condensed Series. Boundness of partial sums proves both implications.
+
+Condensed Series $:=\sum_{j=0}^{\infty}2^j a_{2^j}$.
+
+\entry{Exercise 7.1.14.} 略.
+
+\entry{Thm. 7.1.15.（{\color{red} Integral test for series}）}
+设 $f\colon[0,+\infty)\to[0,+\infty)$ nonincreasing, and put
+\[
+  S_n:=\sum_{k=0}^{n}f(k),\qquad I_n:=\int_0^n f(x)\,dx.
+\]
+then:
+\begin{itemize}
+  \item[(a)] $S_n-I_n\to g$ for some $g\in[0,f(0)]$.
+
+  \item[(b)] $\displaystyle\int_0^{+\infty}f(x)\,dx<+\infty$
+        if and only if $\displaystyle\sum_{n=0}^{\infty}f(n)<+\infty$.
+\end{itemize}
+
+\entry{Example 7.1.16.（{\color{red} p-series}）}
+For real $\alpha$,
+\[
+  \sum_{n=1}^{\infty}\frac{1}{n^{\alpha}}<+\infty\iff\alpha>1.
+\]
+For $\alpha\le 0$, the terms do not tend to zero. For $\alpha>0$,
+condensation gives the geometric series $\sum_j 2^{j(1-\alpha)}$.
+Alternatively, use the integral test, Thm. 7.1.15, and the improper
+integrals in Example 6.4.3.
+
+\entry{Example 7.1.17.} 略.
+
+\entry{Exercise 7.1.18.} 略.
+
+\entry{Example 7.1.19.（{\color{red} Euler's constant}）}
+Put $H_N:=\sum_{n=1}^{N}\frac{1}{n}$. Then $H_N-\ln N$ has a finite limit,
+denoted by $\gamma$ (Euler's constant), with $\gamma\approx 0.5772$.
+\proofhead
+For $h\ge 0$,
+\[
+  \boxed{\ 0\le h-\ln(1+h)
+  =\int_0^h\Bigl(1-\frac{1}{1+t}\Bigr)\,dt
+  =\int_0^h\frac{t}{1+t}\,dt\le\frac{h^2}{2}.\ }
+\]
+Consequently, the following nonnegative series converges by comparison with
+$\sum 1/(2n^2)$:
+\[
+  \gamma=\sum_{n=1}^{\infty}\Bigl(\frac{1}{n}
+  -\ln\Bigl(1+\frac{1}{n}\Bigr)\Bigr).
+\]
+Its $N$-th partial sum is $H_N-\ln(N+1)$, which differs from $H_N-\ln N$
+by a quantity tending to zero.
+
+\entry{Thm. 7.1.20.（{\color{red} Root test}）}
+Let $\alpha=\limsup\limits_{n\to+\infty}|a_n|^{1/n}$, allowing
+$\alpha=+\infty$. If $\alpha<1$, the series converges absolutely.
+If $\alpha>1$, it diverges. The case $\alpha=1$ is inconclusive.
+
+\entry{Thm. 7.1.21.（{\color{red} Root test (simplified version)}）}
+Let $\sum a_n$ be a series and 假设极限
+$L=\lim\limits_{n\to\infty}\sqrt[n]{|a_n|}$ 存在, ($L$ 可以为 $+\infty$).
+若 $L<1$, 该级数 absolutely convergent. 若 $L>1$, 该级数发散.
+若 $L=1$, the test is inconclusive.
+
+\entry{Thm. 7.1.22.（{\color{red} Ratio test}）}
+设 $a_n\ne 0$ for all sufficiently large $n$.
+If $\limsup |a_{n+1}/a_n|<1$, 则 $\sum a_n$ converges absolutely.
+若 $|a_{n+1}/a_n|\ge 1$ eventually, the series diverges.
+In particular, ratio limit below $1\to$ abs. convergent;
+above $1\to$ divergence; equal to $1$ inconclusive.
+
+\entry{Thm. 7.1.23.（{\color{red} Ratio test (simplified version)}）}
+定义 $L:=\lim\limits_{n\to\infty}\left|\dfrac{a_{n+1}}{a_n}\right|$.
+$L<1\to$ abs. convergent; $L>1\to$ divergent; $L=1$ 未定.
+
+% 原稿编号从 7.1.23 直接跳到 7.1.27（7.1.24--7.1.26 未出现）
+
+\entry{Def. 7.1.27.}
+A {\color{red} rearrangement} of $\sum_{n=0}^{\infty}a_n$ is a series
+$\sum_{n=0}^{\infty}a_{\sigma(n)}$, where $\sigma\colon\N_0\to\N_0$ is a
+bijection. A series is {\color{red} unconditionally convergent} if
+收敛且每一种重排都收敛到同一 sum.
+
+\entry{Thm. 7.1.28.}
+每一个 abs. convergent 的级数 is unconditionally convergent.
+
+\entry{Thm. 7.1.29.（{\color{red} Riemann's rearrangement theorem}）}
+设 $\sum a_n$ 是 conditionally (convergent 但不 abs. convergent)
+convergent real series. 对每一个 $s\in\R$ 都存在一种 sum 为 $s$ 的
+rearrangement. More generally, for any $\alpha,\beta\in\Rbar$, 存在一种重排其
+partial sums 有 $\liminf\alpha$ 和 $\limsup\beta$.
+
+\entry{Thm. 7.1.30.}
+一个实 or 复级数是 unconditionally convergent iff it's absolutely convergent.
+
+\entry{Thm. 7.1.31.（{\color{red} Steinitz's theorem}）}
+设 $\sum a_n$ 为一收敛复级数, 且令
+\[
+  E:=\left\{z\in\Cc:\ \sum_{n=0}^{\infty}a_{\sigma(n)}=z
+  \text{ for some bijection }\sigma\colon\N_0\to\N_0\right\}.
+\]
+Then $E$ is a point, a real affine line in $\Cc$, or all of $\Cc$.
+
+It's a point precisely when $\sum|a_n|<+\infty$.
+Here an affine line means $\{z_0+tv:\ t\in\R\}$ with $v\ne 0$.
 
 \end{document}
